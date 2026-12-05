@@ -45,12 +45,12 @@ según ExifTool; el servicio comprueba la capacidad real antes de preparar la es
 Cambiar EXIF y cambiar fechas del sistema de archivos son resultados distintos.
 Si uno no está soportado, registrar la limitación y abrir una pausa manual.[^filesystem]
 
-La captura no revela qué tags concretos escribe el modo Apple Photos Brute
-Force. No se afirma equivalencia exacta. Un ensayo con copias de JPEG, MOV y
-MP4 reales debe comparar tags antes/después y la fecha mostrada en Apple Photos.
-Hasta entonces, los casos que necesiten esa compatibilidad conservan la salida
-manual. No copiar indiscriminadamente todos los tags estructurales de un vídeo
-original sobre otro recodificado.
+La captura por sí sola no revela los tags del modo Apple Photos Brute Force.
+El [ensayo local](ensayo-apps.md) comparó seis muestras sintéticas JPEG/MOV/MP4:
+los conjuntos de tags difieren, aunque el usuario confirmó fechas/horas esperadas
+en ambas ramas de Photos. No se afirma equivalencia exacta ni universal y se
+conserva la salida manual para casos no acreditados. No copiar indiscriminadamente
+todos los tags estructurales de un vídeo original sobre otro recodificado.
 
 # Captura 2: A Better Finder Rename
 

@@ -183,8 +183,8 @@ aplicar al lote. Las pruebas sintéticas técnicas no acreditan esa calidad.
 RF 22, AAC de FFmpeg y el vertical cuadrado difieren de ajustes no visibles o del
 vertical anamórfico 405×720 de la captura; no se afirma equivalencia exacta.
 
-La tarea 3.3 de metadata sigue pendiente y no se afirma equivalencia con Apple
-Photos Brute Force. Exportación/entrega ya tiene implementación local y protocolo,
+El [ensayo 3.3 de metadata](ensayo-apps.md) está documentado: las coincidencias
+de Photos se limitan a sus muestras y no acreditan equivalencia universal Brute Force. Exportación/entrega ya tiene implementación local y protocolo,
 con adaptador/autenticación real de gphotos pendiente en su tarea 2.3.
 Véase [verificación](verificacion.md) para resultados reproducibles.
 

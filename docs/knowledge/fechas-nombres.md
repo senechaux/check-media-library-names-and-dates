@@ -4,7 +4,7 @@ title: Fechas y nombres implementados
 description: Lectura, decisiones, ExifTool selectivo, renombrados y límites de compatibilidad.
 tags: [actual, fechas, nombres, exiftool, recuperacion]
 status: draft
-x_analysis_date: "2026-11-15"
+x_analysis_date: "2026-12-05"
 sources:
   - id: dates
     resource: ../../src/media_library/capture_dates.py
@@ -29,8 +29,9 @@ renombrar. Reutiliza StageResult, copias verificadas, backups, bloqueo, manifies
 y journal. [Normalización y compresión](video-validado.md) ya reutilizan sus fechas
 seleccionadas y validadores; [exportación y auditoría](exportacion-entrega.md)
 también son reales y aplican la misma decisión al derivado de mayor calidad.
-`metadata-and-naming` permanece sin archivar y con
-la tarea 3.3 pendiente de ensayo humano con las apps.[^service]
+`metadata-and-naming` permanece sin archivar y tiene
+11/11 tareas verificadas, incluido el [ensayo local con las apps](ensayo-apps.md).
+La alternativa manual se conserva; no se afirma equivalencia universal Brute Force.[^service]
 
 `CaptureDate` conserva valor original, fuente/tag, valor normalizado, precisión,
 offset/zona, fold, confianza, suposiciones e incidencia. Admite año, mes, día y
@@ -128,7 +129,7 @@ de publicación se retiran al acreditarla, antes de registrar la huella final;
 así no vuelven a inventariarse como medios. No hay limpieza global: candidatos,
 backups y restos de ejecuciones antiguas se conservan para revisión.
 
-# Requisitos, evidencia y comprobación humana pendiente
+# Requisitos, evidencia y ensayo con las apps
 
 Se han probado ExifTool **13.40**, FFmpeg/ffprobe **9.0.2** y Python **3.12.15**.
 Instalar ExifTool y FFmpeg/ffprobe en PATH; si se fija ExifTool en `[tools.exiftool]`,
@@ -144,15 +145,19 @@ manual, DST e interrupciones. Se suman a las 2 integraciones reales existentes.
 No acreditan escritura universal PNG/GIF/HEIC ni los servicios de las otras
 propuestas. Véase [verificación](verificacion.md).[^integration]
 
-La tarea **3.3 sigue pendiente**: no se han abierto Attributes, Rename ni Apple
-Photos. Para ensayarla, usar copias locales no personales y una biblioteca nueva
-de Photos aislada; registrar versiones de apps/macOS, zona de visualización y
-ajustes de las capturas. Comparar todos los tags antes/después de cada app y del
-servicio, nombres, contenido y fechas del filesystem; después comprobar la fecha
-mostrada por Photos para JPEG y MP4/MOV, incluyendo verano/invierno. El modo
-Apple Photos Brute Force no tiene un conjunto de tags demostrado aquí. Si difiere,
-conservar el recorrido manual y no declarar equivalencia. El resultado requiere
-revisión humana y no se ha sustituido por tests simulados.
+La tarea **3.3 está verificada** mediante el [ensayo local](ensayo-apps.md):
+seis muestras sintéticas JPEG/MP4/MOV de invierno y verano, comparación de todos
+los tags antes/después, contenido y fechas del filesystem, doce renombrados y
+dos fototecas de prueba. El usuario confirmó los doce valores de fecha/hora
+esperados en Photos, en el contexto Europe/Madrid solicitado; no hubo lectura
+automática de su interfaz ni medición independiente de la zona.
+
+Los metadatos de Attributes y del servicio difieren: los JPEG de Attributes no
+incorporan offsets y el modo de vídeo añade campos que el servicio no escribe.
+La coincidencia declarada en Photos se limita a estas muestras y versiones. Se
+conserva el recorrido manual y no se declara equivalencia universal con Brute
+Force. La ficha y su matriz distinguen comprobaciones técnicas y declaraciones
+humanas; el cambio sigue sin archivar.
 
 [^dates]: [Modelo y comparación](../../src/media_library/capture_dates.py).
 [^service]: [Servicio del pipeline](../../src/media_library/metadata_stage.py).

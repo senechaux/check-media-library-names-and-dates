@@ -129,10 +129,13 @@ prefijos históricos solo después de resolver/verificar; no se añaden prefijos
 se solicitan por separado con `set_file_modify_date` y `set_file_create_date`.
 
 El [detalle de fechas y nombres](docs/knowledge/fechas-nombres.md) documenta
-formatos, renombrados con ciclos, idempotencia y límites. **Attributes/Rename y
-Apple Photos siguen pendientes de ensayo humano** (tarea 3.3): no se afirma
-equivalencia con Apple Photos Brute Force. Los scripts históricos conservan
-su comportamiento y no son la entrada del servicio nuevo.
+formatos, renombrados con ciclos, idempotencia y límites. El
+[ensayo local de Attributes/Rename/Photos](docs/knowledge/ensayo-apps.md) completa
+la tarea 3.3: doce nombres comprobados y doce coincidencias de fecha/hora en
+Photos confirmadas por el usuario. Los metadatos difieren; se conserva la
+alternativa manual y no se afirma equivalencia universal con Brute Force.
+Los scripts históricos conservan su comportamiento y no son la entrada del
+servicio nuevo.
 
 # Vídeo real y revisión visual
 
@@ -229,7 +232,8 @@ El [plan de automatización](docs/knowledge/automatizacion.md) propone un comand
 único con pausas y reanudación. Los cambios futuros se especifican en
 [`openspec/changes/`](openspec/changes/). `safe-execution-core` y `resumable-pipeline`
 están implementados y verificados, pendientes de revisión sin archivar;
-`metadata-and-naming` tiene implementado lo verificable, con su ensayo humano pendiente.
+`metadata-and-naming` tiene 11/11 tareas verificadas, incluido el ensayo local
+con las apps y sus límites documentados; permanece sin archivar.
 `validated-video-compression` tiene 12/13 tareas verificadas, incluidas sincronización
 A/V y duración/cobertura de imagen independiente del audio; resta la revisión
 visual 3.4. Ningún cambio se ha archivado.

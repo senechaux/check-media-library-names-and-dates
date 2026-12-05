@@ -17,7 +17,8 @@ sources:
 El [núcleo seguro](nucleo-seguro.md) ya está implementado como paquete importable.
 El [proceso reanudable](pipeline-reanudable.md) ya implementa el comando y el
 control de etapas. [Fechas y nombres](fechas-nombres.md) ya integra ExifTool y
-validadores reales, con el ensayo humano de compatibilidad pendiente.
+validadores reales, con el [ensayo local de compatibilidad](ensayo-apps.md)
+registrado y sus límites explícitos.
 [Vídeo validado](video-validado.md) integra normalización y compresión reales,
 pendiente de muestra visual. [Exportación/entrega](exportacion-entrega.md) ya
 implementa el recorrido local y un protocolo de cliente; compatibilidad remota
@@ -150,7 +151,7 @@ Códigos implementados: 0 completado, 2 intervención pendiente, 3 fallo operati
 | --- | --- | --- | --- |
 | 1 | `safe-execution-core` | Implementado y verificado; pendiente de revisión sin archivar: configuración, inventario, manifiesto y operaciones seguras | — |
 | 2 | `resumable-pipeline` | Implementado y verificado sin archivar: comando, plan/aprobación, pausas, reanudación e informes; servicios posteriores simulados solo en tests | 1 |
-| 3 | `metadata-and-naming` | Implementado y probado con ExifTool real: fechas EXIF/QuickTime, zona/DST, ambas direcciones, renombrado recuperable y alternativa manual; ensayo humano 3.3 pendiente, sin archivar | 1 y 2 para integración |
+| 3 | `metadata-and-naming` | Implementado y probado con ExifTool real: fechas EXIF/QuickTime, zona/DST, ambas direcciones, renombrado recuperable y alternativa manual; ensayo local 3.3 verificado con alcance limitado, sin archivar | 1 y 2 para integración |
 | 4 | `validated-video-compression` | Implementado y probado con herramientas reales: normalización MP4, perfil y sustitución recuperable; revisión visual 3.4 pendiente, sin archivar | 1, 3 y 2 para integración |
 | 5 | `verified-export-and-delivery` | Derivados, auditoría global, entrega por protocolo y backup implementados/probados con transporte simulado; tarea 2.3 de gphotos real pendiente, sin archivar | 1–4 |
 

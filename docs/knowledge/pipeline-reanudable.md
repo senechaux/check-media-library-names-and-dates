@@ -135,7 +135,9 @@ acredita técnicamente el perfil y la recuperación entre volúmenes sintéticos
 la calidad visual requiere revisión humana. El recorrido local completo se ha
 verificado con transporte remoto simulado; no hay prueba de cuenta o carga real.
 Se conservan los
-límites de bloqueo y filesystem del núcleo; equivalencia con Apple Photos pendiente.
+límites de bloqueo y filesystem del núcleo. El [ensayo local de apps](ensayo-apps.md)
+registra coincidencias declaradas en Photos para sus muestras; no acredita
+equivalencia universal de metadatos ni con Brute Force.
 No se ha utilizado biblioteca personal ni realizado carga remota.[^tests]
 
 [^command]: [Entrada de consola](../../src/media_library/__main__.py).

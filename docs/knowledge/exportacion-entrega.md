@@ -255,8 +255,9 @@ retiró los scopes amplios anteriores; appendonly sigue permitiendo añadir medi
 No se promete auditar toda la biblioteca de Google Photos con los permisos de
 una aplicación.[^photos-policy]
 
-También siguen pendientes metadata **3.3** (Attributes/Rename/Apple Photos) y vídeo
-**3.4** (muestra visual RF propuesto). No se afirma equivalencia con Brute Force.
+El [ensayo metadata 3.3](ensayo-apps.md) está verificado con alcance limitado
+y alternativa manual conservada. Vídeo **3.4** (muestra visual RF propuesto)
+sigue pendiente; no se afirma equivalencia universal con Brute Force.
 Las [pruebas y estado de las cinco propuestas](verificacion.md) distinguen estas
 revisiones de la implementación y de los ensayos remotos aún no autorizados.
 

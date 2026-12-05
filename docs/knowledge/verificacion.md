@@ -103,7 +103,7 @@ escritores externos y pérdida física de alimentación siguen sin reproducir.
 | Vigencia y procedencia | Revalidación por receta/hash; renovación conserva el destino anterior. Segunda ejecución sin render/codificación. Nuevas correcciones de metadata y otra raíz de export mantienen el vínculo con el original, sin escrituras CopyN innecesarias. |
 | Entrega simulada | Cliente Python local sin red: alcance completo, zero sin recibos, recibos parciales/incorrectos, fallo, interrupción incierta, protección entre ejecuciones/cambio de comando y backup posterior sin repetir submit. Secretos sintéticos ausentes de manifiesto, journal e informes; permisos privados comprobados. |
 | Recorrido completo | Todos los adaptadores locales reales con transporte remoto simulado: importación humana, metadata, vídeo, instalación, exportación, auditoría, entrega y backup. Pausas separadas de revisión visual 720p/carga bloquean entrega hasta declaración; no se atribuye calidad humana al test. |
-| OpenSpec 2.0.0 | Las cinco propuestas válidas en modo estricto. Pendientes humanos metadata 3.3/vídeo 3.4; exportación 2.3 de adaptador/autenticación real. Ningún cambio archivado. |
+| OpenSpec 2.0.0 | Las cinco propuestas válidas en modo estricto. Metadata 3.3 ensayado localmente con alcance limitado; pendientes vídeo 3.4 y exportación 2.3 de adaptador/autenticación real. Ningún cambio archivado. |
 | Documentación | Frontmatter OKF parseable, índices/log reservados, versión 0.2 y destinos de enlaces Markdown locales existentes. |
 | Git | Commits descriptivos en `changes-by-codex`, con push tras cada commit; upstream configurado, sin force push. |
 
@@ -201,9 +201,11 @@ el sistema local; las operaciones comparan huellas frente a cambios externos,
 pero otros editores no participan en el bloqueo del programa.[^core]
 
 ExifTool está acreditado en los formatos indicados; no se acredita escritura
-universal PNG/GIF/HEIC. La tarea 3.3 sigue pendiente: Attributes/Rename, fechas
-vistas en Apple Photos y equivalencia con su modo Brute Force requieren un ensayo
-humano. La ficha de fechas detalla las copias, datos y evidencia a registrar.
+universal PNG/GIF/HEIC. El [ensayo de apps de 3.3](ensayo-apps.md) está registrado:
+seis muestras sintéticas, doce nombres comprobados y doce coincidencias de
+fecha/hora declaradas por el usuario en dos fototecas de prueba. No se leyó
+automáticamente la interfaz ni se midió independientemente su zona. Los tags
+difieren y se conserva la alternativa manual, sin equivalencia universal Brute Force.
 La orientación y el perfil de vídeo tienen validación técnica real. La muestra
 visual RF 22 sigue pendiente en vídeo 3.4; su ficha describe cómo revisar detalle,
 movimiento y sincronía antes de aprobar un lote. HDR/pistas avanzadas conservan
@@ -213,7 +215,8 @@ versión se consultó con directorio temporal vacío; no se autenticó ni ejecut
 La tarea 2.3 de su adaptación y compatibilidad real sigue pendiente, con procedimiento
 en la ficha de entrega. No se presentan
 servicios simulados ni declaraciones humanas como validaciones reales superadas.
-Los documentos siguen en `draft`, sin atribuir una aprobación humana.[^scope]
+Los documentos siguen en `draft`: confirmar las muestras no equivale a aprobar
+toda la documentación.[^scope]
 
 # Estado de las cinco propuestas
 
@@ -221,7 +224,7 @@ Los documentos siguen en `draft`, sin atribuir una aprobación humana.[^scope]
 | --- | --- | --- |
 | safe-execution-core | 15/15: núcleo y regresiones de bloqueo por identidad y propiedad de publicación. | Sin tarea de implementación pendiente; límites de filesystem/bloqueo documentados. |
 | resumable-pipeline | 11/11: comando, alcance, aprobación, pausas, señales, reanudación e informes. | Las acciones humanas se declaran; no equivalen a pruebas técnicas. |
-| metadata-and-naming | 10/11: fechas, zona/DST, decisiones, ExifTool selectivo y nombres recuperables. | 3.3 Attributes/Rename/Apple Photos; sin equivalencia Brute Force demostrada. |
+| metadata-and-naming | 11/11: fechas, zona/DST, decisiones, ExifTool selectivo, nombres recuperables y ensayo local 3.3. | Sin tarea pendiente; alcance de muestras/versiones limitado, alternativa manual conservada y sin equivalencia universal Brute Force. |
 | validated-video-compression | 12/13: vídeo real, presentación relativa A/V y duración/cobertura de imagen independiente, con regresiones de automático/manual, edit lists, padding y reanudación v1. | 3.4 muestra visual RF 22; HDR/pistas avanzadas sin política permanecen bloqueados. |
 | verified-export-and-delivery | 16/17: exportación/entrega por protocolo y antecedentes seleccionados por alcance/configuración acreditados, historial ilegible, autorizaciones y backup; transporte remoto simulado. | 2.3 adaptador/auth real de gphotos y ensayo de cuenta/lote autorizado. Revisión visual de nuevos derivados de carga declarada antes de publicar. |
 
@@ -233,6 +236,6 @@ cuentas ni credenciales reales, biblioteca personal ni cargas remotas.
 [^history]: [Regresiones históricas](auditoria-actual.md).
 [^scope]: [Alcance y procedencia](alcance.md).
 [^pipeline]: [Proceso reanudable implementado](pipeline-reanudable.md).
-[^dates]: [Servicio de fechas, evidencia real y ensayo humano pendiente](fechas-nombres.md).
+[^dates]: [Servicio de fechas y ensayo local con las apps](fechas-nombres.md).
 [^video]: [Vídeo real, evidencia y revisión visual pendiente](video-validado.md).
 [^export]: [Exportación local, entrega simulada y pruebas remotas pendientes](exportacion-entrega.md).

@@ -22,7 +22,8 @@ conservan su procedencia del commit original e indican los adaptadores modificad
 El núcleo está implementado y verificado, pendiente de revisión sin archivar;
 `resumable-pipeline` también está implementado. La etapa de
 [fechas y nombres](fechas-nombres.md) ya usa ExifTool y validadores reales;
-`metadata-and-naming` conserva pendiente el ensayo humano de su tarea 3.3.
+`metadata-and-naming` tiene 11/11 tareas verificadas, con el
+[ensayo local de apps](ensayo-apps.md) documentado y alternativa manual conservada.
 [Vídeo validado](video-validado.md) integra normalización y compresión reales,
 con revisión visual 3.4 pendiente. [Exportación y entrega](exportacion-entrega.md)
 implementa recetas, derivados y auditoría reales, más protocolo de entrega y backup
