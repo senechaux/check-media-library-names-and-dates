@@ -16,3 +16,7 @@
 - [ ] 3.4 Revisar muestra visual con RF propuesto antes de fijar perfil; actualizar OKF y documentar equivalencia y diferencias con la captura.
 - [x] 3.5 Validar tiempos relativos A/V efectivos en automático/manual, con edit lists, padding AAC, offsets comunes y silencio añadido legítimo; rechazar desincronización antes de publicar.
 - [x] 3.6 Verificar duración y cobertura de presentación de vídeo independientemente del audio, con regresiones PFR/CFR automáticas/manuales, reanudación y candidatos válidos próximos.
+
+Preparación de 3.4: [cobertura y revisión RF 22](../../../docs/knowledge/revision-visual-rf22.md).
+Se reutilizan cinco aprobaciones del piloto; faltan las decisiones humanas de
+los dos candidatos complementarios. No se marca completa por su validación técnica.

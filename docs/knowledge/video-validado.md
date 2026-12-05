@@ -180,6 +180,10 @@ fiable, con la misma visualización, en muestras horizontales, verticales,
 rotadas, oscuras y de movimiento/textura; revisar detalle, artefactos, fluidez y
 sincronía A/V. Registrar perfil/RF, versiones, hashes y decisión humana antes de
 aplicar al lote. Las pruebas sintéticas técnicas no acreditan esa calidad.
+La [revisión RF 22 preparada](revision-visual-rf22.md) reutiliza las cinco
+aprobaciones de biblioteca del piloto y añade dos candidatos sintéticos de
+oscuridad y movimiento/textura con el mismo perfil. Ambos pasan validación
+técnica, pero sus decisiones visuales humanas siguen pendientes.
 RF 22, AAC de FFmpeg y el vertical cuadrado difieren de ajustes no visibles o del
 vertical anamórfico 405×720 de la captura; no se afirma equivalencia exacta.
 

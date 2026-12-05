@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-05",
+  "task": "validated-video-compression/3.4",
+  "status": "awaiting_human_review_of_cases_10_11",
+  "production_code_commit": "56b87975638db97f29f8f5646c1796a14a25c51b",
+  "profile": "archive-720p30",
+  "quality_rf": 22,
+  "frame_rate_policy": "pfr <=30",
+  "audio_encoder": "ffmpeg_aac",
+  "profile_hash": "580a028d35b1c228c05cb11d50c67c213e7dae1102b54ef490919656d8abc5b4",
+  "previous_accepted_library_cases": [
+    {
+      "case": "05",
+      "label": "horizontal-60fps-duplicados",
+      "covers": [
+        "horizontal",
+        "reducción a 30 FPS de fuente con duplicados"
+      ],
+      "source_sha256": "9896c10bb054f0de4f3563f2c1e8b38e3df5e9e86d34c0ef8bce0933bf8f1d52",
+      "candidate_sha256": "7faac6cdc8a446d5255e83ba70a2e96cc06a9e52f3495af943c4d93e35ac97b8",
+      "source_bytes": 8582017,
+      "candidate_bytes": 2400116,
+      "profile_hash": "580a028d35b1c228c05cb11d50c67c213e7dae1102b54ef490919656d8abc5b4",
+      "preset_sha256": "651bdd88d29cf8c8a5adb55c0df212b0692e1b476bef44f5c23eec9750f1b5be",
+      "versions": {
+        "ExifTool": "13.40",
+        "HandBrakeCLI": "HandBrake 1.11.2",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ffprobe": "ffprobe version 9.0.2 Copyright (c) 2007-2026 the FFmpeg developers"
+      },
+      "technical_output": {
+        "audio": [
+          {
+            "channels": 2,
+            "codec": "aac",
+            "duration": "8.000000"
+          }
+        ],
+        "bit_rate": "2390157",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": 8.033333,
+        "field_order": "progressive",
+        "fps": "30",
+        "height": 720,
+        "major_brand": "isom",
+        "mp4": true,
+        "peak_fps": "30",
+        "rotation": 0,
+        "sar": "1",
+        "video_codec": "h264",
+        "visible_height": 720.0,
+        "visible_width": 1280.0,
+        "width": 1280
+      },
+      "human_review": "accepted_in_prior_pilot",
+      "evidence_basis": "Persistent per-file installation decision quality_reviewed=true, with output and original backup hashes rechecked"
+    },
+    {
+      "case": "06",
+      "label": "vertical-24fps",
+      "covers": [
+        "vertical",
+        "conservación de 24 FPS"
+      ],
+      "source_sha256": "fb1a5e64b49294ca0f4b7f9f10914562a69fe902ed537ba458f79cb8c7d285f0",
+      "candidate_sha256": "94b9d32b202f1b379c25c1359ca162b9bc435e18fde9d223bfea10f027d498b9",
+      "source_bytes": 8239119,
+      "candidate_bytes": 2232900,
+      "profile_hash": "580a028d35b1c228c05cb11d50c67c213e7dae1102b54ef490919656d8abc5b4",
+      "preset_sha256": "651bdd88d29cf8c8a5adb55c0df212b0692e1b476bef44f5c23eec9750f1b5be",
+      "versions": {
+        "ExifTool": "13.40",
+        "HandBrakeCLI": "HandBrake 1.11.2",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ffprobe": "ffprobe version 9.0.2 Copyright (c) 2007-2026 the FFmpeg developers"
+      },
+      "technical_output": {
+        "audio": [
+          {
+            "channels": 2,
+            "codec": "aac",
+            "duration": "6.000000"
+          }
+        ],
+        "bit_rate": "2977200",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": 6.0,
+        "field_order": "progressive",
+        "fps": "24",
+        "height": 1280,
+        "major_brand": "isom",
+        "mp4": true,
+        "peak_fps": "24",
+        "rotation": 0,
+        "sar": "1",
+        "video_codec": "h264",
+        "visible_height": 1280.0,
+        "visible_width": 720.0,
+        "width": 720
+      },
+      "human_review": "accepted_in_prior_pilot",
+      "evidence_basis": "Persistent per-file installation decision quality_reviewed=true, with output and original backup hashes rechecked"
+    },
+    {
+      "case": "07",
+      "label": "mov-rotado",
+      "covers": [
+        "rotación",
+        "MOV a MP4"
+      ],
+      "source_sha256": "37fd1cf7d1e1fe1c9fd7992b27e7f9e8a38b55ec185743e46e67ad24576617e5",
+      "candidate_sha256": "017288e6f8205b6c683f3019b25c6a662f13c26a0e3531f864d88ca611d5d842",
+      "source_bytes": 8458726,
+      "candidate_bytes": 2532014,
+      "profile_hash": "580a028d35b1c228c05cb11d50c67c213e7dae1102b54ef490919656d8abc5b4",
+      "preset_sha256": "651bdd88d29cf8c8a5adb55c0df212b0692e1b476bef44f5c23eec9750f1b5be",
+      "versions": {
+        "ExifTool": "13.40",
+        "HandBrakeCLI": "HandBrake 1.11.2",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ffprobe": "ffprobe version 9.0.2 Copyright (c) 2007-2026 the FFmpeg developers"
+      },
+      "technical_output": {
+        "audio": [
+          {
+            "channels": 2,
+            "codec": "aac",
+            "duration": "6.000000"
+          }
+        ],
+        "bit_rate": "3376018",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": 6.0,
+        "field_order": "progressive",
+        "fps": "30",
+        "height": 1280,
+        "major_brand": "isom",
+        "mp4": true,
+        "peak_fps": "30",
+        "rotation": 0,
+        "sar": "1",
+        "video_codec": "h264",
+        "visible_height": 1280.0,
+        "visible_width": 720.0,
+        "width": 720
+      },
+      "human_review": "accepted_in_prior_pilot",
+      "evidence_basis": "Persistent per-file installation decision quality_reviewed=true, with output and original backup hashes rechecked"
+    },
+    {
+      "case": "08",
+      "label": "sin-audio",
+      "covers": [
+        "vertical",
+        "sin audio"
+      ],
+      "source_sha256": "14a6ff2e89787770fbbb4dd39e50e20f89dd28c3b6f9de9e95b0d01693950ae9",
+      "candidate_sha256": "ea9d7c3fe18acd2c5c0d3d86c7d95e0d8048cbccf496ea9a3694d41bcca8a5bb",
+      "source_bytes": 16219114,
+      "candidate_bytes": 3558473,
+      "profile_hash": "580a028d35b1c228c05cb11d50c67c213e7dae1102b54ef490919656d8abc5b4",
+      "preset_sha256": "651bdd88d29cf8c8a5adb55c0df212b0692e1b476bef44f5c23eec9750f1b5be",
+      "versions": {
+        "ExifTool": "13.40",
+        "HandBrakeCLI": "HandBrake 1.11.2",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ffprobe": "ffprobe version 9.0.2 Copyright (c) 2007-2026 the FFmpeg developers"
+      },
+      "technical_output": {
+        "audio": [],
+        "bit_rate": "4744630",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": 6.0,
+        "field_order": "progressive",
+        "fps": "30",
+        "height": 1280,
+        "major_brand": "mp42",
+        "mp4": true,
+        "peak_fps": "30",
+        "rotation": 0,
+        "sar": "1",
+        "video_codec": "h264",
+        "visible_height": 1280.0,
+        "visible_width": 720.0,
+        "width": 720
+      },
+      "human_review": "accepted_in_prior_pilot",
+      "evidence_basis": "Persistent per-file installation decision quality_reviewed=true, with output and original backup hashes rechecked"
+    },
+    {
+      "case": "09",
+      "label": "sar-no-cuadrado",
+      "covers": [
+        "SAR no cuadrado",
+        "proporciones"
+      ],
+      "source_sha256": "00b5055868c205fce646d1fa7a62f87c4968718d0525cdfba08f80900c24c48a",
+      "candidate_sha256": "638085bfa23375d4ecf0a76f42a18a7c60193dbd39eb786e0626d00176ff22fe",
+      "source_bytes": 2467299,
+      "candidate_bytes": 1750434,
+      "profile_hash": "580a028d35b1c228c05cb11d50c67c213e7dae1102b54ef490919656d8abc5b4",
+      "preset_sha256": "651bdd88d29cf8c8a5adb55c0df212b0692e1b476bef44f5c23eec9750f1b5be",
+      "versions": {
+        "ExifTool": "13.40",
+        "HandBrakeCLI": "HandBrake 1.11.2",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ffprobe": "ffprobe version 9.0.2 Copyright (c) 2007-2026 the FFmpeg developers"
+      },
+      "technical_output": {
+        "audio": [
+          {
+            "channels": 2,
+            "codec": "aac",
+            "duration": "6.000000"
+          }
+        ],
+        "bit_rate": "2333912",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": 6.0,
+        "field_order": "progressive",
+        "fps": "30",
+        "height": 720,
+        "major_brand": "isom",
+        "mp4": true,
+        "peak_fps": "30",
+        "rotation": 0,
+        "sar": "1",
+        "video_codec": "h264",
+        "visible_height": 720.0,
+        "visible_width": 1280.0,
+        "width": 1280
+      },
+      "human_review": "accepted_in_prior_pilot",
+      "evidence_basis": "Persistent per-file installation decision quality_reviewed=true, with output and original backup hashes rechecked"
+    }
+  ],
+  "additional_generated_cases": [
+    {
+      "case": "10",
+      "label": "oscuro-detalle",
+      "covers": [
+        "oscuro",
+        "detalle fino",
+        "ruido temporal"
+      ],
+      "candidate_sha256": "139257cdf7f852f77e5ccb14f9feee6f29e810746aa083cf5e81aedc8bf55d81",
+      "reference_sha256": "bbb8dd4a9fd54aea5585ce2343d0e05e2d3b4452e05ec67b72ceddbab3016061",
+      "reference_bytes": 43843555,
+      "candidate_bytes": 1103188,
+      "technical": {
+        "width": 1280,
+        "height": 720,
+        "sar": "1:1",
+        "fps": "24/1",
+        "video_duration": "8.000000",
+        "container_duration": "8.000000",
+        "audio_tracks": 0
+      },
+      "profile_hash": "580a028d35b1c228c05cb11d50c67c213e7dae1102b54ef490919656d8abc5b4",
+      "preset_sha256": "651bdd88d29cf8c8a5adb55c0df212b0692e1b476bef44f5c23eec9750f1b5be",
+      "settings": {
+        "allow_remux_growth": false,
+        "audio_encoder": "ffmpeg_aac",
+        "encoder_preset": "fast",
+        "frame_rate_mode": "pfr",
+        "historical_policy": "review",
+        "min_bytes": 0,
+        "min_savings_bytes": 1,
+        "min_savings_ratio": 0.0,
+        "profile": "archive-720p30",
+        "quality": 22,
+        "quality_reviewed": false
+      },
+      "versions": {
+        "ExifTool": "13.40",
+        "HandBrakeCLI": "HandBrake 1.11.2",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ffprobe": "ffprobe version 9.0.2 Copyright (c) 2007-2026 the FFmpeg developers"
+      },
+      "video_timing": {
+        "method": "decoded-video-coverage:v1",
+        "output": {
+          "duration_seconds": 8.0,
+          "segments_relative": [
+            [
+              0.0,
+              8.0
+            ]
+          ]
+        },
+        "source": {
+          "duration_seconds": 8.0,
+          "segments_relative": [
+            [
+              0.0,
+              8.0
+            ]
+          ]
+        },
+        "timestamp_epsilon_seconds": 2e-06,
+        "tolerance_seconds": 0.1,
+        "verified": true
+      },
+      "av_timing_method": "decoded-presentation:v2",
+      "human_review": "pending",
+      "source_description": "Patrón testsrc2 generado a 1080p/24, rejilla fina, luminancia reducida de forma controlada y ruido; sin cámara ni medios personales."
+    },
+    {
+      "case": "11",
+      "label": "movimiento-textura-60fps",
+      "covers": [
+        "movimiento",
+        "textura",
+        "60 fps generados",
+        "sincronía perceptual"
+      ],
+      "candidate_sha256": "48b949299a2b7ad7b9f759c0d31bd0351d130843e4d6031ae1a858eaf70bb727",
+      "reference_sha256": "fdc20d2d7ab42c6df9732b8cf5f87187b2c4c3aec3657df58a5894255ca39945",
+      "reference_bytes": 34977451,
+      "candidate_bytes": 3047276,
+      "technical": {
+        "width": 1280,
+        "height": 720,
+        "sar": "1:1",
+        "fps": "30/1",
+        "video_duration": "8.033333",
+        "container_duration": "8.033333",
+        "audio_tracks": 1
+      },
+      "profile_hash": "580a028d35b1c228c05cb11d50c67c213e7dae1102b54ef490919656d8abc5b4",
+      "preset_sha256": "651bdd88d29cf8c8a5adb55c0df212b0692e1b476bef44f5c23eec9750f1b5be",
+      "settings": {
+        "allow_remux_growth": false,
+        "audio_encoder": "ffmpeg_aac",
+        "encoder_preset": "fast",
+        "frame_rate_mode": "pfr",
+        "historical_policy": "review",
+        "min_bytes": 0,
+        "min_savings_bytes": 1,
+        "min_savings_ratio": 0.0,
+        "profile": "archive-720p30",
+        "quality": 22,
+        "quality_reviewed": false
+      },
+      "versions": {
+        "ExifTool": "13.40",
+        "HandBrakeCLI": "HandBrake 1.11.2",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ffprobe": "ffprobe version 9.0.2 Copyright (c) 2007-2026 the FFmpeg developers"
+      },
+      "video_timing": {
+        "method": "decoded-video-coverage:v1",
+        "output": {
+          "duration_seconds": 8.033333,
+          "segments_relative": [
+            [
+              0.0,
+              8.033333
+            ]
+          ]
+        },
+        "source": {
+          "duration_seconds": 8.0,
+          "segments_relative": [
+            [
+              0.0,
+              8.0
+            ]
+          ]
+        },
+        "timestamp_epsilon_seconds": 2e-06,
+        "tolerance_seconds": 0.1,
+        "verified": true
+      },
+      "av_timing_method": "decoded-presentation:v2",
+      "human_review": "pending",
+      "source_description": "Patrón testsrc2 generado a 1080p/60 con fotogramas distintos; no es una toma de cámara nativa a 60 FPS. Cuadro blanco y tonos periódicos orientan la escucha/comparación."
+    }
+  ],
+  "generation": {
+    "reference_encoder": "H.264 x264 CRF 12, fast, 1920x1080, SDR progressive",
+    "duration_seconds": 8,
+    "sources": [
+      {
+        "case": "10",
+        "label": "oscuro-detalle",
+        "fps": 24,
+        "audio": false,
+        "filters": "drawgrid=width=64:height=64:thickness=2:color=white@0.65,lutyuv=y='16+(val-16)*0.20':u='128+(val-128)*0.45':v='128+(val-128)*0.45',noise=alls=4:allf=t+u:all_seed=37",
+        "covers": [
+          "oscuro",
+          "detalle fino",
+          "ruido temporal"
+        ],
+        "source_description": "Patrón testsrc2 generado a 1080p/24, rejilla fina, luminancia reducida de forma controlada y ruido; sin cámara ni medios personales.",
+        "reference_sha256": "bbb8dd4a9fd54aea5585ce2343d0e05e2d3b4452e05ec67b72ceddbab3016061",
+        "reference_bytes": 43843555,
+        "first_30_decoded_frames_distinct": 30
+      },
+      {
+        "case": "11",
+        "label": "movimiento-textura-60fps",
+        "fps": 60,
+        "audio": true,
+        "filters": "drawgrid=width=64:height=64:thickness=2:color=white@0.65,noise=alls=3:allf=t+u:all_seed=23,drawbox=x=40:y=40:w=120:h=120:color=white:t=fill:enable='lt(mod(t,2),0.15)'",
+        "covers": [
+          "movimiento",
+          "textura",
+          "60 fps generados",
+          "sincronía perceptual"
+        ],
+        "source_description": "Patrón testsrc2 generado a 1080p/60 con fotogramas distintos; no es una toma de cámara nativa a 60 FPS. Cuadro blanco y tonos periódicos orientan la escucha/comparación.",
+        "reference_sha256": "fdc20d2d7ab42c6df9732b8cf5f87187b2c4c3aec3657df58a5894255ca39945",
+        "reference_bytes": 34977451,
+        "first_30_decoded_frames_distinct": 30
+      }
+    ],
+    "luminance_check": {
+      "at_seconds": 2,
+      "metrics": {
+        "YMIN": 16.0,
+        "YAVG": 45.988,
+        "YMAX": 67.0
+      },
+      "purpose": "Comprobar el carácter oscuro del patrón generado; no es una medida de calidad perceptual."
+    },
+    "camera_native_60fps_tested": false,
+    "note": "The 60 FPS supplementary reference is generated directly with distinct frames, not a camera capture. The prior 60 FPS pilot fixture used duplicated near-30-FPS frames."
+  },
+  "safety": {
+    "installation_disabled_for_new_cases": true,
+    "export_and_delivery_disabled_for_new_cases": true,
+    "new_sources_and_references_unchanged": true,
+    "prior_pilot_and_history_unchanged": true,
+    "global_quality_reviewed_remains_false": true,
+    "media_committed": false
+  },
+  "technical_success_is_visual_approval": false,
+  "known_differences_from_screenshot": [
+    "RF 22 chosen explicitly; GUI screenshot does not show its RF value",
+    "720x1280 square-pixel portrait versus 405x720 display / 1080x720 anamorphic storage in screenshot",
+    "AAC via FFmpeg versus CoreAudio AAC shown in screenshot",
+    "Comb Detect/Decomb off for these progressive inputs versus enabled filters shown in screenshot"
+  ],
+  "local_evidence_sha256": {
+    "aprobaciones-piloto.json": "5c753780712a6aaece9ef8a2eca2a560b463e675d5086b64836765e30e79c683",
+    "generacion.json": "1995c17d7cd485335d495a19415567c8ebe90173c24fa66c0fd8c0f40f0acb69",
+    "inicio.json": "5a3b3fbe1820682e73289e7c754b84724f1cff73ecf454a4cd7605f6b0d0f9b0",
+    "revision-pendiente.json": "e3bf248ca5662ed0bb293337de8c87643c989c3b1aaf2dcacdce73f1767da3b9"
+  }
+}

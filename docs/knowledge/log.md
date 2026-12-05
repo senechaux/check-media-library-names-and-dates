@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+- **Preparación de vídeo 3.4**: Reutilizadas cinco aprobaciones del piloto y comprobada la misma huella de perfil RF 22 en siete casos. Dos referencias sintéticas nuevas cubren oscuridad y movimiento/textura; el servicio real genera candidatos técnicamente válidos con instalación/exportación/entrega deshabilitadas. Referencias y piloto previo intactos. Se documentan las diferencias con la captura y los límites de las fuentes de 60 FPS. Las dos decisiones visuales siguen pendientes; vídeo permanece en 12/13, sin archivar ni cambiar código de producción.
+
 - **Ensayo local de metadata 3.3**: Seis muestras sintéticas JPEG/MP4/MOV en invierno/verano, con Europe/Madrid declarado. Attributes conserva contenido codificado y fechas del filesystem esperadas; sus tags difieren de la escritura selectiva del servicio. Rename coincide en doce nombres de ambas ramas, conservando todos los bytes y fechas del filesystem.
 - **Photos y procedencia**: El usuario confirmó seis coincidencias de fecha/hora por rama en dos fototecas de prueba. Son declaraciones humanas sobre los valores esperados, sin lectura automática de la interfaz ni medición independiente de su zona. Copias de importación con nombres sin fecha y fechas del filesystem de control en 2001; metadatos embebidos intactos.
 - **Cierre y límites**: Metadata 11/11, sin archivar; alternativa manual conservada y sin equivalencia universal Brute Force. Añadidas ficha OKF y matriz agregada sin medios ni rutas personales. Actualizadas referencias de estado; no se cambió código de producción ni se ejecutaron cargas remotas. Vídeo 3.4 y entrega 2.3 conservan sus pendientes.
