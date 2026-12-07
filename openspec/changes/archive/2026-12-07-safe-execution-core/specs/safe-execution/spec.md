@@ -1,3 +1,7 @@
+## Purpose
+
+Proporcionar un núcleo local que valide las condiciones de ejecución, conserve la identidad de los medios y permita recuperar operaciones de archivos mediante bloqueo, backups y evidencia persistente.
+
 ## ADDED Requirements
 
 ### Requirement: Configuración completa antes de modificar medios

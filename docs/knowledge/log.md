@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+- **Archivo de safe-execution-core**: 15/15 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/safe-execution/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-safe-execution-core/`.
+
 - **Cierre de entrega 2.3**: El usuario confirmó «Ok, el vídeo ya se ve en Google Photos». Se registra aceptación de reproducción en contexto, sin atribuir comprobación explícita de sonido/duración remotos; GET ya había acreditado las fechas exactas. El job quedó DELIVERED con evidencia de comando y declaración humana, conservando el envío parcial y la compleción externa del vídeo en el historial.
 - **Backup y reanudación del ensayo real**: Fallo inyectado antes de copiar devuelve código 3 y conserva la entrega acreditada. Recuperación con código 0 y 25 archivos respaldados/verificados; clave del almacén fuera del backup. Reanudación y nueva ejecución también con código 0, mismo job e intento. Todas las llamadas al cliente remoto estuvieron bloqueadas durante el cierre y el árbol del uploader permaneció igual: ningún nuevo envío.
 - **Estado final de tareas**: Entrega 17/17; las cinco propuestas tienen todas sus tareas verificadas, sin archivar. Conservados hashes del piloto previo y configuración original del uploader. No se procesó la biblioteca real ni se configuró la carpeta de exportación habitual. Límites de filesystem, revisión humana y API conservados. Las últimas cifras automatizadas siguen siendo 284 pruebas rápidas y tres integraciones específicas del wrapper; no se repitieron por este cierre documental. [Evidencia y alcance](ensayo-google-photos.md).
