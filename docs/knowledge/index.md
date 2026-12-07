@@ -13,6 +13,7 @@ okf_version: "0.2"
 - [Ensayo de Google Photos](ensayo-google-photos.md) - Wrapper limitado al manifiesto, autenticación, entrega sintética y recuperación del backup verificadas.
 - [Archivo de OpenSpec](archivo-openspec.md) - Cinco cambios archivados y especificaciones vigentes con sus requisitos y escenarios consolidados.
 - [Configuración inicial de producción](configuracion-produccion.md) - Fotitos/20xx, exportación habitual, herramientas y comando de simulación, con entrega remota desactivada.
+- [Referencia completa de opciones TOML](referencia-configuracion-toml.md) - Cada opción admitida, valores predeterminados y locales, restricciones y excepciones por archivo.
 - [Política de tests del desarrollo](politica-tests.md) - Pruebas automatizadas proporcionadas al riesgo y mantenibles para los cambios previstos.
 
 - [Alcance y procedencia](alcance.md) - Cómo interpretar esta documentación y distinguir observaciones de propuestas.

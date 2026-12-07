@@ -21,17 +21,21 @@ y su autoridad no se deducen en el núcleo: el servicio de metadata ya completa
 `temporal_decision` con auditoría, fuente, precisión, zona/offset y decisiones
 explícitas. Se persiste como snapshot de entradas en el journal.
 
-La configuración TOML solo admite las tablas del ejemplo. Las herramientas se
+La [referencia completa de opciones TOML](knowledge/referencia-configuracion-toml.md)
+enumera las tablas y claves admitidas, incluidas las opcionales que no están en
+los ejemplos. Las herramientas se
 consultan con argumentos de versión/ayuda de solo lectura; la configuración es
 local y de confianza. Las estimaciones del preflight se suman por volumen y las
 copias vuelven a comprobar espacio antes de escribir. El preflight no crea
 destinos. `media_library run` ya orquesta etapas sobre el núcleo; los servicios
 EXIF/QuickTime, vídeo, exportación y auditoría tienen servicios reales. La entrega
-usa un protocolo de cliente con transporte simulado en pruebas y compatibilidad
-específica de gphotos pendiente. La tabla
+usa un protocolo de cliente con transporte simulado en pruebas automatizadas;
+el wrapper gphotos tiene un [ensayo real de alcance limitado](knowledge/ensayo-google-photos.md).
+La tabla
 opcional `pipeline` congela alcance/modos; sin ella se conserva la representación
 de configuración de los manifiestos anteriores. `[dates]` también es opcional y
-se omite de la representación efectiva cuando está vacía; una vez configurada
+se omite de la representación efectiva si no se declaró en el TOML. Declararla,
+incluso sin claves, incorpora sus predeterminados; una vez configurada
 queda congelada, con excepciones por ruta original de entrada.
 `[video]` es opcional con la misma compatibilidad de omisión; conserva selección,
 perfil, ahorro, migración histórica y revisión visual declarada. El antiguo texto

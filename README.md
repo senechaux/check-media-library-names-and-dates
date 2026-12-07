@@ -229,6 +229,10 @@ Mantener credenciales fuera del TOML, argumentos y Git.
 
 # Documentación y planificación
 
+La [referencia completa de opciones TOML](docs/knowledge/referencia-configuracion-toml.md)
+documenta cada clave admitida, tanto las presentes en la copia local como las
+opcionales: tipo, predeterminado, valor local, efecto y restricciones.
+
 La [configuración inicial de producción](docs/knowledge/configuracion-produccion.md)
 prepara Fotitos/20xx y la exportación habitual. El archivo local `media-library.toml`
 está excluido de Git; su [plantilla](media-library.production.example.toml) está

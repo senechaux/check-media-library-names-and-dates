@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+- **Referencia completa de configuración**: Añadido catálogo de 66 entradas aceptadas por el parser, más las doce opciones temporales sobrescribibles por archivo. Cada entrada explica tipo, predeterminado, valor local, efecto y restricciones. Contrastadas todas las claves del TOML local y de los validadores; ejemplos parseados y validados. Enlazado desde README, índice, guía de producción y contrato del manifiesto. Configuración y código sin cambios, sin ejecución sobre medios.
+
 - **Configuración inicial de producción**: El usuario eligió Fotitos/años 2000–2026 y futuras carpetas como 2027. Preparados `media-library.toml` local (0600, ignorado por Git), plantilla versionada y entorno `.venv-core` con ExifTool local en `.tools`. Alcance 20xx, exclusiones previas al inventario, exportación habitual con jerarquía anual, revisión temporal explícita y entrega deshabilitada para la primera fase local.
 - **Verificación de configuración**: Preflight correcto y 285 pruebas rápidas pasadas, incluida una nueva regresión que verifica lecturas del inventario en un árbol sintético; 92 integraciones deseleccionadas. Sin inventario de medios, simulación ni aplicación sobre Fotitos; sin cargas remotas. [Uso y políticas](configuracion-produccion.md).
 

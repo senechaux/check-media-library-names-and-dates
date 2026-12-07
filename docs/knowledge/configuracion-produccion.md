@@ -19,6 +19,10 @@ sources:
 ---
 # Configuración preparada
 
+La [referencia completa de opciones TOML](referencia-configuracion-toml.md)
+explica una a una las claves presentes y las opcionales. Esta guía resume la
+configuración elegida para Fotitos y cómo preparar su primera simulación.
+
 El usuario eligió únicamente las carpetas de Fotitos cuyo nombre es un año,
 actualmente de 2000 a 2026, con incorporación automática de 2027.
 
