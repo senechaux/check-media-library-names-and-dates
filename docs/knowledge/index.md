@@ -11,6 +11,7 @@ okf_version: "0.2"
 - [Revisión visual RF 22](revision-visual-rf22.md) - Siete muestras aceptadas, evidencia técnica y humana, diferencias con la captura y límites.
 - [Exportación y entrega verificables](exportacion-entrega.md) - Recetas, fuentes registradas, cobertura local, entrega optativa y ensayo remoto con alcance limitado.
 - [Ensayo de Google Photos](ensayo-google-photos.md) - Wrapper limitado al manifiesto, autenticación, entrega sintética y recuperación del backup verificadas.
+- [Archivo de OpenSpec](archivo-openspec.md) - Cinco cambios archivados y especificaciones vigentes con sus requisitos y escenarios consolidados.
 - [Política de tests del desarrollo](politica-tests.md) - Pruebas automatizadas proporcionadas al riesgo y mantenibles para los cambios previstos.
 
 - [Alcance y procedencia](alcance.md) - Cómo interpretar esta documentación y distinguir observaciones de propuestas.

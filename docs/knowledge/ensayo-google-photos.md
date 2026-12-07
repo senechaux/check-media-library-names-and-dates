@@ -173,7 +173,7 @@ Se conservaron los hashes de los medios del piloto previo y la configuración
 original del uploader. No se ejecutó el flujo sobre la biblioteca personal ni
 se configuró todavía su carpeta de exportación habitual.
 
-El resultado cierra 2.3 (17/17 tareas), sin archivar la propuesta. Interrupción
+El resultado cierra 2.3 (17/17 tareas); la propuesta está archivada. Interrupción
 de red real, escritores ajenos y pérdida física de alimentación no se ensayaron
 durante la entrega; las pruebas simuladas y los límites documentados conservan
 su alcance. Tampoco se verificó toda la biblioteca remota.

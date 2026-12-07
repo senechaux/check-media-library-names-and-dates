@@ -234,15 +234,16 @@ estado de los scripts. El contenido original que sigue describe el procedimiento
 manual y contiene notas históricas; las observaciones de la base de conocimiento
 distinguen ese procedimiento del comportamiento efectivo del código.
 
-El [plan de automatización](docs/knowledge/automatizacion.md) propone un comando
-único con pausas y reanudación. Los cambios futuros se especifican en
-[`openspec/changes/`](openspec/changes/). `safe-execution-core` y `resumable-pipeline`
-están implementados y verificados, pendientes de revisión sin archivar;
+El [plan de automatización](docs/knowledge/automatizacion.md) describe el comando
+único con pausas y reanudación. Las especificaciones vigentes están en
+[`openspec/specs/`](openspec/specs/) y los cinco cambios completados en
+[`openspec/changes/archive/`](openspec/changes/archive/).
+`safe-execution-core` y `resumable-pipeline` están implementados y verificados;
 `metadata-and-naming` tiene 11/11 tareas verificadas, incluido el ensayo local
-con las apps y sus límites documentados; permanece sin archivar.
+con las apps y sus límites documentados.
 `validated-video-compression` tiene 13/13 tareas verificadas, incluidas sincronización
 A/V, duración/cobertura de imagen independiente del audio y revisión visual 3.4
-con alcance de muestras documentado. Ningún cambio se ha archivado.
+con alcance de muestras documentado. Las cinco propuestas se archivaron el 7 de diciembre de 2026.
 `verified-export-and-delivery` tiene 17/17 tareas verificadas, incluido el ensayo
 real autorizado de dos medios sintéticos, con alcance y límites documentados.
 La [verificación de las cinco propuestas](docs/knowledge/verificacion.md) enumera

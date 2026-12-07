@@ -23,8 +23,9 @@ sources:
 FFmpeg y ExifTool. `installation` publica mediante el [núcleo seguro](nucleo-seguro.md),
 con original archivado y recuperación por journal. [Exportación y auditoría](exportacion-entrega.md)
 ya usan servicios reales. La entrega optativa requiere declaración o un cliente
-configurado con alcance; en pruebas su transporte es simulado. No se ha archivado
-ningún cambio ni usado una cuenta real.
+configurado con alcance; en pruebas automatizadas su transporte es simulado.
+El [ensayo remoto](ensayo-google-photos.md) aporta evidencia separada con dos medios
+sintéticos. Los cinco cambios están archivados.
 
 El plan registra tamaño, umbral, bitrate diagnóstico, contenedor real y marca,
 acción, etapa responsable, destino, geometría, perfil y huella de opciones/preset.
@@ -179,7 +180,7 @@ cinco aprobaciones de biblioteca del piloto y dos candidatos sintéticos de
 oscuridad y movimiento/textura aceptados explícitamente el 2026-12-07. Son siete
 muestras con la misma huella de perfil, versiones y hashes registrados. La
 aceptación es una decisión humana; las pruebas técnicas no miden esa calidad.
-El cambio queda en 13/13, sin archivar.
+El cambio está archivado con sus 13/13 tareas verificadas.
 
 RF 22 se mantiene como calidad inicial revisada con ese alcance. Las fuentes
 complementarias son sintéticas y no acreditan tomas de cámara nativas a 60 FPS.

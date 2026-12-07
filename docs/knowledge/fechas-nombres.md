@@ -29,7 +29,7 @@ renombrar. Reutiliza StageResult, copias verificadas, backups, bloqueo, manifies
 y journal. [Normalización y compresión](video-validado.md) ya reutilizan sus fechas
 seleccionadas y validadores; [exportación y auditoría](exportacion-entrega.md)
 también son reales y aplican la misma decisión al derivado de mayor calidad.
-`metadata-and-naming` permanece sin archivar y tiene
+`metadata-and-naming` está archivado y tiene
 11/11 tareas verificadas, incluido el [ensayo local con las apps](ensayo-apps.md).
 La alternativa manual se conserva; no se afirma equivalencia universal Brute Force.[^service]
 
@@ -157,7 +157,7 @@ incorporan offsets y el modo de vídeo añade campos que el servicio no escribe.
 La coincidencia declarada en Photos se limita a estas muestras y versiones. Se
 conserva el recorrido manual y no se declara equivalencia universal con Brute
 Force. La ficha y su matriz distinguen comprobaciones técnicas y declaraciones
-humanas; el cambio sigue sin archivar.
+humanas; el cambio está archivado y conserva esos límites.
 
 [^dates]: [Modelo y comparación](../../src/media_library/capture_dates.py).
 [^service]: [Servicio del pipeline](../../src/media_library/metadata_stage.py).

@@ -1,7 +1,7 @@
 ## Context
 
 La transcripción de las dos apps y sus límites está en
-[ajustes externos](../../../docs/knowledge/herramientas-externas.md). El nombre
+[ajustes externos](../../../../docs/knowledge/herramientas-externas.md). El nombre
 puede ser la fuente correcta o estar equivocado: no hay una autoridad universal.
 
 ## Decisions

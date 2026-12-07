@@ -28,7 +28,7 @@ sources:
    documentación; solo entonces sus requisitos pasan a `openspec/specs/`.
 
 Las tareas de `safe-execution-core` y `resumable-pipeline` están implementadas y
-verificadas, pendientes de revisión sin archivar. `metadata-and-naming` implementa
+verificadas y archivadas. `metadata-and-naming` implementa
 lo verificable con herramientas reales y tiene 11/11 tareas, incluido el
 [ensayo local de apps](ensayo-apps.md) de 3.3. Mantiene alternativa manual y no
 afirma equivalencia universal Brute Force. `validated-video-compression` tiene
@@ -41,7 +41,8 @@ recuperación del backup, con límites documentados.
 Las fichas del [núcleo](nucleo-seguro.md), del
 [proceso reanudable](pipeline-reanudable.md) y de [fechas y nombres](fechas-nombres.md),
 con sus contratos, [vídeo](video-validado.md) y [exportación/entrega](exportacion-entrega.md), describen el código actual.
-Ningún cambio se ha archivado.
+Los cinco cambios están [archivados](archivo-openspec.md); las futuras propuestas
+se crean como cambios nuevos sobre las especificaciones vigentes.
 
 # Reparto posterior
 
@@ -59,7 +60,7 @@ del manifiesto. El servicio de vídeo debe tener un único responsable: exportac
 lo consume. Rebasar/integrar cambios pequeños, sin dos agentes editando a la vez
 `common_functions.py` o el mismo manifiesto de una ejecución real.[^plan]
 
-Prompt inicial sugerido para la siguiente sesión:
+Ejemplo histórico de prompt para revisar el ensayo de metadatos:
 
 > Revisa `docs/knowledge/fechas-nombres.md`, `docs/knowledge/ensayo-apps.md` y los
 > artefactos de `openspec/changes/archive/2026-12-07-metadata-and-naming/`. Contrasta la evidencia

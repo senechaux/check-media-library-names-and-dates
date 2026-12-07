@@ -25,7 +25,8 @@ Las revisiones históricas siguientes no incluyen el posterior
 [ensayo metadata 3.3](ensayo-apps.md), ya registrado con alcance limitado.
 La [revisión visual de vídeo 3.4](revision-visual-rf22.md) también está registrada
 con alcance limitado. El posterior [ensayo de entrega 2.3](ensayo-google-photos.md)
-también está verificado sobre dos medios sintéticos, con sus límites. No se archiva nada.
+también está verificado sobre dos medios sintéticos, con sus límites. Los cinco
+cambios completados están archivados; las revisiones históricas siguientes conservan su fecha y contexto.
 
 # 1. Bloqueo del origen (P1)
 

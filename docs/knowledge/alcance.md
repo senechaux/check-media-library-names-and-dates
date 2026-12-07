@@ -19,7 +19,7 @@ sources:
 Desde el 2026-11-15, el [núcleo seguro](nucleo-seguro.md) y sus pruebas añaden
 comportamiento implementado a la instantánea histórica. Las fichas de scripts
 conservan su procedencia del commit original e indican los adaptadores modificados.
-El núcleo está implementado y verificado, pendiente de revisión sin archivar;
+El núcleo está implementado, verificado y archivado;
 `resumable-pipeline` también está implementado. La etapa de
 [fechas y nombres](fechas-nombres.md) ya usa ExifTool y validadores reales;
 `metadata-and-naming` tiene 11/11 tareas verificadas, con el
@@ -31,8 +31,9 @@ probados con transporte simulado. Incluye wrapper gphotos y
 [ensayo real 2.3](ensayo-google-photos.md) verificado sobre dos medios sintéticos:
 autenticación, fechas por API, reproducción aceptada y recuperación del backup.
 Entrega tiene 17/17 tareas, con el envío parcial y su corrección conservados en
-la evidencia. Ningún cambio se ha archivado ni se ha ejecutado el flujo nuevo
-sobre la biblioteca personal.
+la evidencia. Los cinco cambios están [archivados](archivo-openspec.md), con
+especificaciones vigentes consolidadas. No se ha ejecutado el flujo nuevo sobre
+la biblioteca personal.
 
 Este paquete documenta los seis archivos Python que siguen en uso, tomando como
 referencia el commit indicado. El código tiene prioridad sobre el README cuando difieren.
@@ -67,9 +68,10 @@ No se guardan imágenes de la biblioteca ni se inventa una ruta a los adjuntos.
 # Mantenimiento
 
 Al implementar una capacidad, actualizar la documentación del comportamiento
-actual y su referencia al código. Los requisitos propuestos vivirán en
-`openspec/changes/`; solo pasarán a `openspec/specs/` cuando estén implementados
-y verificados. Evitar copiar las mismas reglas completas en ambos lugares.
+actual y su referencia al código. Las especificaciones vigentes viven en
+`openspec/specs/`; las propuestas futuras, en `openspec/changes/`, y su historial
+completado, en `openspec/changes/archive/`. Al cerrar un cambio, sincronizar sus
+requisitos implementados y verificados antes de archivarlo.
 
 [^repository]: [Repositorio en el commit analizado](https://github.com/senechaux/check-media-library-names-and-dates/tree/bf3554fab9a04414c3f369ecc4a9fc2dcdbb297c).
 [^okf]: [Open Knowledge Format v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md).

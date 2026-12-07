@@ -3,7 +3,7 @@
 Los scripts usan rutas relativas o personales, resultados poco estructurados y
 temporales por basename. Automatizarlos así propagaría omisiones y colisiones.
 Hace falta una base común que permita planificar, validar y recuperar operaciones.
-Evidencia: [flujo actual](../../../docs/knowledge/flujo-actual.md) y fichas enlazadas.
+Evidencia: [flujo actual](../../../../docs/knowledge/flujo-actual.md) y fichas enlazadas.
 
 ## What Changes
 

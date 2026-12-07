@@ -105,7 +105,7 @@ sincronización iCloud/Google Photos ni reemplaza la revisión de nuevos lotes.
 La tarea consiste en ensayar y conservar la alternativa manual si la equivalencia
 no se demuestra: ese trabajo queda realizado con la conclusión limitada anterior.
 La automatización mantiene su escritura selectiva y su recorrido manual para
-casos no acreditados; no se ha archivado el cambio.[^task][^service]
+casos no acreditados; el cambio está archivado con esos límites.[^task][^service]
 
 [^evidence]: [Matriz de resultados y procedencia](evidence/compatibilidad-apps-2026-12-05.json).
 [^task]: [Tareas de metadata-and-naming](../../openspec/changes/archive/2026-12-07-metadata-and-naming/tasks.md).

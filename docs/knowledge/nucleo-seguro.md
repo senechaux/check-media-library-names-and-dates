@@ -21,7 +21,8 @@ sources:
 `safe-execution-core` implementa el paquete instalable `media_library` para
 Python >=3.11, usando biblioteca estándar en ejecución. Se mantienen las entradas
 históricas; el núcleo no importa sus `main()` ni ejecuta movimientos heredados.
-El cambio permanece en `openspec/changes/` para revisión, sin archivar.[^code]
+El cambio está [archivado](../../openspec/changes/archive/2026-12-07-safe-execution-core/)
+y sus requisitos están en la [especificación vigente](../../openspec/specs/safe-execution/spec.md).[^code]
 
 | Área | Comportamiento implementado |
 | --- | --- |

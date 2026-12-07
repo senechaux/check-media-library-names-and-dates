@@ -1,7 +1,7 @@
 ## Context
 
 La captura usa Fast 720p30 con PFR y muestra un vertical anamórfico de unos
-405×720 visuales. Los [ajustes propuestos](../../../docs/knowledge/herramientas-externas.md)
+405×720 visuales. Los [ajustes propuestos](../../../../docs/knowledge/herramientas-externas.md)
 explican por qué se propone un perfil distinto para 720×1280 vertical cuadrado.
 
 ## Decisions

@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+- **Consolidación de OpenSpec**: Las cinco propuestas se han archivado a petición del usuario. Hay cinco especificaciones vigentes, 34 requisitos y 60 escenarios; contenido normativo idéntico al de sus deltas archivados. No quedan cambios activos. Actualizados índices, contexto y enlaces relativos sin modificar código de producción. [Registro de archivo](archivo-openspec.md).
+
 - **Archivo de verified-export-and-delivery**: 17/17 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/verified-delivery/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-verified-export-and-delivery/`.
 
 - **Archivo de validated-video-compression**: 13/13 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/validated-video/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-validated-video-compression/`.

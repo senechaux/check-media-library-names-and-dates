@@ -1,6 +1,6 @@
 ## Context
 
-El [plan general](../../../docs/knowledge/automatizacion.md) define el recorrido.
+El [plan general](../../../../docs/knowledge/automatizacion.md) define el recorrido.
 La primera versión debe funcionar con acciones externas, de modo que reemplazar
 un adaptador manual por otro automático no cambie el control del proceso.
 

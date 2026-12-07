@@ -17,7 +17,7 @@
 - [x] 3.5 Validar tiempos relativos A/V efectivos en automático/manual, con edit lists, padding AAC, offsets comunes y silencio añadido legítimo; rechazar desincronización antes de publicar.
 - [x] 3.6 Verificar duración y cobertura de presentación de vídeo independientemente del audio, con regresiones PFR/CFR automáticas/manuales, reanudación y candidatos válidos próximos.
 
-Evidencia de 3.4: [revisión RF 22 y límites](../../../docs/knowledge/revision-visual-rf22.md).
+Evidencia de 3.4: [revisión RF 22 y límites](../../../../docs/knowledge/revision-visual-rf22.md).
 Cinco aprobaciones del piloto y dos candidatos complementarios aceptados por el
 usuario el 2026-12-07. La validación técnica y la decisión humana se registran
 por separado; no se aprueban automáticamente futuros lotes ni se archiva el cambio.

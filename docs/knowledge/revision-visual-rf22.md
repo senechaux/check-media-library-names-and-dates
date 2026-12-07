@@ -17,7 +17,7 @@ sources:
 ---
 # Estado de 3.4
 
-El cambio tiene **13/13 tareas verificadas**, sin archivar. Se reutilizaron las
+El cambio tiene **13/13 tareas verificadas** y está archivado. Se reutilizaron las
 cinco aprobaciones humanas del piloto y se revalidaron las huellas de sus
 publicaciones y backups. El 2026-12-07 el usuario aceptó los dos candidatos
 sintéticos complementarios («Los acepto»), después de solicitarle comparar
