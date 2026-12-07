@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+- **Archivo de verified-export-and-delivery**: 17/17 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/verified-delivery/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-verified-export-and-delivery/`.
+
 - **Archivo de validated-video-compression**: 13/13 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/validated-video/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-validated-video-compression/`.
 
 - **Archivo de metadata-and-naming**: 11/11 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/capture-dates-and-names/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-metadata-and-naming/`.

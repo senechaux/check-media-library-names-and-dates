@@ -13,7 +13,7 @@ sources:
   - id: protocol
     resource: ../delivery-protocol.md
   - id: task
-    resource: ../../openspec/changes/verified-export-and-delivery/tasks.md
+    resource: ../../openspec/changes/archive/2026-12-07-verified-export-and-delivery/tasks.md
   - id: api
     resource: https://developers.google.com/photos/support/updates
   - id: oauth
@@ -235,7 +235,7 @@ API ni en verificación remota independiente.[^task][^protocol]
 [^adapter]: [Adaptador gphotos](../../src/media_library/gphotos_client.py).
 [^tests]: [Pruebas del wrapper con transporte simulado](../../tests/test_gphotos_client.py).
 [^protocol]: [Protocolo de entrega y recuperación](../delivery-protocol.md).
-[^task]: [Tareas de verified-export-and-delivery](../../openspec/changes/verified-export-and-delivery/tasks.md).
+[^task]: [Tareas de verified-export-and-delivery](../../openspec/changes/archive/2026-12-07-verified-export-and-delivery/tasks.md).
 [^api]: [Cambios oficiales de Photos API](https://developers.google.com/photos/support/updates).
 [^oauth]: [Configuración oficial de la aplicación](https://developers.google.com/photos/overview/configure-your-app).
 [^client]: [Implementación de push v6.0.0](https://github.com/gphotosuploader/gphotos-uploader-cli/blob/v6.0.0/internal/cli/push/push.go).

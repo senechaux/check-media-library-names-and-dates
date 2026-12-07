@@ -1,4 +1,10 @@
-## ADDED Requirements
+# verified-delivery Specification
+
+## Purpose
+
+Preparar derivados por identidad y receta, auditar su cobertura e integridad y coordinar una entrega remota optativa con evidencia diferenciada y backup recuperable del estado del cliente.
+
+## Requirements
 
 ### Requirement: Exportación por receta e identidad
 El sistema SHALL generar derivados en una raíz independiente, conservando jerarquía y correspondencia, y registrar fuente, huella, decisión temporal, perfil y versión usados.
