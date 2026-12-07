@@ -1,0 +1,117 @@
+{
+  "task": "verified-export-and-delivery/2.3",
+  "date": "2026-12-07",
+  "status": "awaiting-human-remote-review",
+  "authorization": {
+    "account_confirmed": true,
+    "synthetic_batch": true,
+    "files": 2,
+    "remote_deletion": false
+  },
+  "authentication": {
+    "started": true,
+    "consent_completed": true,
+    "isolated_file_backend": true,
+    "account_identity_independently_verified": false,
+    "original_config_unchanged": true
+  },
+  "remote_submission_commands": {
+    "pipeline_original": 1,
+    "manual_video_completion": 1,
+    "photo_repeated": false,
+    "original_pipeline_manifest_edited": false
+  },
+  "remote_observation": {
+    "client_items": 2,
+    "expected_names_complete": true,
+    "human_confirmed": false
+  },
+  "remote_presence_verified": false,
+  "initial_failure": {
+    "uploader_returncode": 0,
+    "client_items": 1,
+    "human_report": "Solo está la imagen, no aparece el vídeo",
+    "cause": "IncludePatterns vacío selecciona solo imágenes en v6",
+    "fix": "_ALL_FILES_ en carpeta física acreditada; compleción solo del vídeo pendiente",
+    "regression_failed_before_fix": true
+  },
+  "local_run": {
+    "run_id": "6572dfe8a63c4c459d6dd0ac4f7bc8d5",
+    "exit_code": 0,
+    "local_complete": true,
+    "delivery": "disabled"
+  },
+  "files": [
+    {
+      "path": "exportacion/2026-12-07 12.00.00.jpg",
+      "sha256": "426aca5d8ab3944c1e4adf7b95a6f9a46fb5cf1571b531dd49a4bddca56cd881",
+      "size": 34017
+    },
+    {
+      "path": "exportacion/2026-12-07 12.00.01.mp4",
+      "sha256": "defda034422869cdd19a7e3d562a997a9fad92763464af81b7c05e4d3baa2264",
+      "size": 107977
+    }
+  ],
+  "prior_pilot": {
+    "muestras": {
+      "files": 9,
+      "unchanged": true
+    },
+    "referencia": {
+      "files": 9,
+      "unchanged": true
+    },
+    "originales-copiados": {
+      "files": 8,
+      "unchanged": true
+    },
+    "entrada": {
+      "files": 9,
+      "unchanged": true
+    },
+    "exportacion": {
+      "files": 9,
+      "unchanged": true
+    },
+    "archivo": {
+      "files": 6,
+      "unchanged": true
+    }
+  },
+  "filesystem_metadata_excluded": [
+    ".DS_Store",
+    ".localized"
+  ],
+  "tests": {
+    "fast_passed": 284,
+    "wrapper_integrations_passed": 3,
+    "previous_integrations_not_rerun": 89,
+    "network_uploads_in_tests": false,
+    "real_uploader_test": "prepare/version only, no auth",
+    "uploader_version": "6.0.0",
+    "python": "3.15.2"
+  },
+  "local_evidence": {
+    "album-tras-completar-video.json": "6ccfef1c540db805feabfef2e69417fe54fd86142ce0c5344befd1d85781b464",
+    "entrega-autorizada-resultado.json": "2fda700a6c5c16ee72977f2d5f123b032d16b6cef2b2ca72a803282c4e08dabd",
+    "entrega-autorizada.log": "1cced845816b7d16d5b189a6aa1c64a2f0f94da9c759254ccd9aebd847b2f7c7",
+    "entrega-parcial.json": "4e21a4230abd4c91a25666e9ce0e7c96d36634ef18f1846d2391756ef842d787",
+    "preparacion-local-resultado.json": "021bc2622053a0eee2ef5634293e70644b5d8ba8352a2a2a2b58d954289b1116",
+    "autorizacion-preparacion.json": "34e9797ac2854277021d33d717150d75be38f28935275a8c1b5b2abade6aa170",
+    "autenticacion.json": "72cb0c9c3f94bf087cf0f592664a9e23f9f84bc407ff2190f8a6c9298282cd73",
+    "pausa-reanudacion.log": "63b507bdcdf3f7397657274233e3e7449f06696466a98e323bc16d6f65bb73f8",
+    "preparacion.json": "7cee07b71260b2844801b36e6737e784f0a1ddcab8c6590c9fca98439c7f2cdd",
+    "preparacion-local.log": "77676f7a21b6d8c9562d28ce92eefc80b531b429e90b25b43488bbf7164db401",
+    "pausa-reanudacion.json": "dc900b966278aeca63fa4f42ba4e0160b4d17d20f69f0f7c2b64eb1182b8f890",
+    "completar-video-intento.json": "f43925b63de3254f31ec4e6183c16531aefca22f49b334b2b73fbb707abfdeb6"
+  },
+  "closure": null,
+  "limitations": [
+    "Sin recibos por archivo del uploader; cero no acredita entrega",
+    "La cuenta declarada no acredita identidad OAuth por sí misma",
+    "No se comprueba toda la biblioteca personal ni equivalencia remota de bytes",
+    "Verificación de backup pendiente; interrupciones de red, escritores ajenos y pérdida física de alimentación no probados en remoto"
+  ],
+  "credentials_or_tokens_included": false
+}

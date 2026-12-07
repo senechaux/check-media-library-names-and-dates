@@ -211,10 +211,14 @@ La orientación y el perfil de vídeo tienen validación técnica real. La
 biblioteca aceptadas por el usuario, con versiones, hashes y diferencias frente
 a la captura. La aceptación no se extiende automáticamente a otros lotes. HDR/pistas avanzadas conservan
 pausa sin política. Exportación local, auditoría, protocolo y backup ya están
-implementados. gphotos-uploader-cli 6.0.0 se evaluó por código/versionado y su
-versión se consultó con directorio temporal vacío; no se autenticó ni ejecutó push.
-La tarea 2.3 de su adaptación y compatibilidad real sigue pendiente, con procedimiento
-en la ficha de entrega. No se presentan
+implementados. La evaluación inicial de gphotos-uploader-cli 6.0.0 fue por
+código/versionado, sin autenticar ni ejecutar push. El ensayo del 7 de diciembre
+ya autenticó y completó dos envíos de alcances distintos: primero la imagen y,
+tras corregir el filtro, solo el vídeo pendiente. Se conserva el historial parcial.
+El wrapper limitado al manifiesto está implementado y probado localmente. Su
+tarea 2.3 sigue pendiente de revisión humana final y backup, con
+cuenta/lote sintético autorizados y [procedimiento](ensayo-google-photos.md).
+No se presentan
 servicios simulados ni declaraciones humanas como validaciones reales superadas.
 Los documentos siguen en `draft`: confirmar las muestras no equivale a aprobar
 toda la documentación.[^scope]
@@ -227,10 +231,22 @@ toda la documentación.[^scope]
 | resumable-pipeline | 11/11: comando, alcance, aprobación, pausas, señales, reanudación e informes. | Las acciones humanas se declaran; no equivalen a pruebas técnicas. |
 | metadata-and-naming | 11/11: fechas, zona/DST, decisiones, ExifTool selectivo, nombres recuperables y ensayo local 3.3. | Sin tarea pendiente; alcance de muestras/versiones limitado, alternativa manual conservada y sin equivalencia universal Brute Force. |
 | validated-video-compression | 13/13: vídeo real, tiempos/cobertura y recuperación verificados, más revisión visual 3.4 de siete muestras aceptadas. | Sin tarea pendiente; aprobación por lote, límites de fuentes/versiones y pausa para HDR/pistas avanzadas sin política. |
-| verified-export-and-delivery | 16/17: exportación/entrega por protocolo y antecedentes seleccionados por alcance/configuración acreditados, historial ilegible, autorizaciones y backup; transporte remoto simulado. | 2.3 adaptador/auth real de gphotos y ensayo de cuenta/lote autorizado. Revisión visual de nuevos derivados de carga declarada antes de publicar. |
+| verified-export-and-delivery | 16/17: exportación/entrega por protocolo, wrapper gphotos y antecedentes seleccionados por alcance/configuración acreditados, historial ilegible, autorizaciones y backup. Ensayo real con dos medios sintéticos. | 2.3 revisión humana final y recuperación del backup del lote autorizado. Revisión de nuevos derivados de carga antes de publicar. |
 
 Todas siguen en changes para revisión; ninguna se ha archivado. No se han usado
-cuentas ni credenciales reales, biblioteca personal ni cargas remotas.
+medios personales para el ensayo remoto. El ensayo 2.3 reutiliza datos de
+aplicación OAuth existentes en un estado privado y espera revisión final.
+
+# Verificación del wrapper gphotos — 2026-12-07
+
+| Comprobación ejecutada en esta sesión | Resultado y alcance |
+| --- | --- |
+| Suite rápida completa | 284 pasadas; 92 integraciones deseleccionadas por marcador. Python 3.15.2, pytest 9.2.0 y Pillow 12.3.0 en entorno temporal con el paquete instalado. |
+| Integraciones específicas del wrapper | 3 pasadas, sin omisiones: prepare/version con gphotos-uploader-cli 6.0.0 real sin auth; dos recorridos con JPEG/MP4, ExifTool/exportación reales y uploader simulado (cero y fallo). Las 89 integraciones anteriores no se han vuelto a ejecutar. |
+| Regresiones nuevas | Alcance/copia exactos, hashes, enlaces, elementos ajenos, IDs repetidos, permisos, perfil vinculado, versión, destino, autenticación fallida, falta de clave, timeout del grupo y bloqueo de estado. Sin secretos en informes. |
+| Recorrido integrado | Cero sin recibos pausa; fallo queda incierto. Tras declaración sintética pertinente, backup verificado y reanudación sin segundo envío. No acredita presencia remota ni revisión humana real. |
+| Ensayo real | Preparación local de dos derivados auditados con código 0. Auth real completado. Primer push omitió vídeo por filtro vacío; cero mantuvo pausa, usuario/API detectaron el parcial y se completó solo el vídeo. El cliente devuelve dos elementos, con revisión final/backup pendientes. |
+| Herramientas/documentación | pip check y las cinco propuestas OpenSpec en modo estricto correctos. No se ha archivado ningún cambio. |
 
 [^tests]: [Suite del núcleo](../../tests/).
 [^core]: [Núcleo seguro implementado](nucleo-seguro.md).

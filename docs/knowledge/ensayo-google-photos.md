@@ -1,0 +1,185 @@
+---
+type: Playbook
+title: Ensayo de entrega a Google Photos
+description: Adaptador limitado al manifiesto y preparación del ensayo remoto de la tarea 2.3.
+tags: [actual, entrega, pruebas, google-photos]
+status: draft
+x_analysis_date: "2026-12-07"
+sources:
+  - id: adapter
+    resource: ../../src/media_library/gphotos_client.py
+  - id: tests
+    resource: ../../tests/test_gphotos_client.py
+  - id: protocol
+    resource: ../delivery-protocol.md
+  - id: task
+    resource: ../../openspec/changes/verified-export-and-delivery/tasks.md
+  - id: api
+    resource: https://developers.google.com/photos/support/updates
+  - id: oauth
+    resource: https://developers.google.com/photos/overview/configure-your-app
+  - id: client
+    resource: https://github.com/gphotosuploader/gphotos-uploader-cli/blob/v6.0.0/internal/cli/push/push.go
+  - id: filter
+    resource: https://github.com/gphotosuploader/gphotos-uploader-cli/blob/v6.0.0/internal/filter/filter.go
+  - id: evidence
+    resource: evidence/ensayo-google-photos-2-3.json
+---
+# Estado
+
+La tarea 2.3 sigue pendiente: adaptador implementado y probado localmente;
+cuenta y lote sintético autorizados por el usuario. Reutilizados los datos de
+aplicación OAuth existentes, sin modificar la configuración original. Auth
+completado con estado aislado. El primer envío omitió el vídeo por un error de
+filtro del wrapper, detectado por el usuario y corregido. Una operación de
+compleción envió solo el vídeo pendiente. El cliente devuelve los dos medios;
+faltan la revisión humana final y el cierre/backup. Las pruebas automatizadas de carga usan exclusivamente
+un ejecutable simulado; una integración adicional ejecuta prepare/version con
+el uploader real, sin autenticar ni enviar.[^task][^tests]
+La [evidencia agregada](evidence/ensayo-google-photos-2-3.json) distingue el primer
+envío parcial, la compleción del vídeo y la revisión pendiente, sin credenciales.
+
+El ensayo local está preparado en la subcarpeta
+`ensayo-google-photos-2-3-20261207` de la carpeta de pruebas de Downloads.
+Contiene una imagen sintética 640×360 y un vídeo sintético 320×180, 24 FPS,
+dos segundos y audio de prueba. No contiene fotos personales. El TOML
+`preparacion-local.toml` mantiene entrega deshabilitada. Su ejecución
+`6572dfe8a63c4c459d6dd0ac4f7bc8d5` terminó con código 0, dos derivados auditados y
+sin pendientes. `evidencia` conserva configuración, huellas y resultado local.
+El perfil operativo ya está preparado en el estado privado; la plantilla no
+contiene credenciales. La clave generada se conserva en `secreto-local` (0700,
+archivo 0600), fuera del estado y de su backup. El álbum autorizado es
+`media-library-manager-test-2-3-20261207`.
+
+# Contrato del adaptador
+
+`python -m media_library.gphotos_client` implementa el protocolo v1. Solo admite
+gphotos-uploader-cli 6.0.0, verificado por su comando version. No instala ni
+actualiza el uploader, y nunca usa su configuración global.[^adapter]
+
+El archivo privado `state/adapter.json` identifica alias target, cuenta declarada,
+client_id, client_secret, álbum y ruta absoluta del ejecutable. Se exige propiedad
+del usuario y permisos privados; el directorio state debe ser 0700 y el perfil
+0600. No añadir el perfil a Git, argumentos, TOML o informes.
+Al preparar el estado se fija la huella del perfil privado en `binding.json`.
+Cambiar cuenta, aplicación, álbum o credenciales conservando el mismo estado
+produce rechazo. Reconfigurar requiere un estado/alias nuevo y revisar las
+entregas anteriores; no borrar el binding para continuar un job incierto.
+Esta huella local no protege contra edición coordinada del estado.
+
+Cada ejecución genera JSON válido como `state/uploader/config.hjson`, con un solo
+job y `DeleteAfterUpload=false`. El SourceFolder contiene copias de los archivos
+de scope.json, identificadas por file_id y extensión. Se comprueban hashes y se
+rechazan enlaces, rutas fuera del alcance, IDs repetidos, contenido ajeno y copias
+modificadas. Un bloqueo protege el estado del adaptador entre procesos locales.
+El uploader hereda el grupo del wrapper para que el timeout del pipeline termine
+ambos procesos. No coordina clientes externos ni elimina las carreras ya
+documentadas con escritores ajenos.[^adapter][^tests]
+
+La autenticación es un paso explícito fuera del pipeline. `prepare` configura un
+job vacío sin red y `auth` inicia el flujo interactivo del uploader. El backend
+es `file`, cifrado y privado por estado, para evitar sobrescribir tokens del
+llavero global. Los comandos no interactivos requieren la clave mediante
+`GPHOTOS_CLI_TOKENSTORE_KEY`, heredada del entorno. No escribir el valor literal
+en comandos, historial o archivos del repositorio. Conservar la clave por separado
+en un gestor de contraseñas: un backup de tokens cifrados no la recupera.
+
+`--auth-check` comprueba versión, perfil y copias del alcance, y ejecuta
+`list albums` para comprobar acceso con el token. Esta lectura puede consultar
+álbumes accesibles creados por la aplicación; no sube ni borra medios. Su salida
+se descarta. La cuenta del perfil es una etiqueta: el cliente no acredita que el
+usuario seleccionado en Google coincida con ese correo. Verificarlo durante el
+consentimiento y en la revisión remota.
+
+`submit` invoca una sola vez push sobre esa configuración. v6.0.0 descarta el ID
+devuelto por la carga y continúa tras algunos errores por archivo; por tanto,
+cero solo significa que terminó el comando. No se generan recibos por archivo.
+El pipeline pausa para revisión humana; mantiene `remote_presence_verified=false`
+y conserva sus reglas de incertidumbre y autorización de un solo uso.[^client][^protocol]
+
+# Incidencias del ensayo real
+
+La primera preparación rechazó version porque el binario real escribe ese dato
+en stderr. Corregido y añadido un ensayo local con el uploader instalado que
+no autentica ni sube.
+
+El primer submit del pipeline terminó con cero, pero solo entregó la imagen.
+El usuario señaló que faltaba el vídeo y el inventario del álbum confirmó un
+elemento. El wrapper había generado `IncludePatterns=[]`: en v6.0.0 el filtro
+vacío usa exclusivamente extensiones de imagen.[^filter] Se corrigió a `_ALL_FILES_`;
+la carpeta física continúa limitada a las copias verificadas del scope.
+La regresión con JPEG y MP4 falló antes de corregirlo; ahora comprueba ambos
+archivos enviados, y la integración del pipeline también incluye ambos formatos.
+
+Para completar el ensayo se comprobó otra vez la ausencia del vídeo, se preparó
+un scope de un solo archivo y se ejecutó una única compleción externa al run.
+La imagen no estaba en esa carpeta ni se reenvió. No se modificaron manifiesto
+ni journal para ocultar el envío parcial. El cliente devuelve ahora exactamente
+los dos nombres previstos, cuyos IDs se conservan solo en evidencia privada.
+El run original sigue COMMAND_SUCCEEDED, sin confirmar, hasta la revisión humana.
+Su contador de un intento no incluye la compleción externa de un vídeo: fueron
+dos comandos de envío sobre alcances distintos. Una reanudación sin declaración
+permaneció en pausa y no modificó el estado del uploader.
+
+# Configuración posterior a la autorización
+
+Con el paquete instalado, configurar Python como ejecutable y el módulo como
+argumentos. Este ejemplo describe un perfil ya autorizado; no es la configuración
+activa del ensayo:
+
+```toml
+[pipeline.modes]
+delivery = "auto"
+
+[delivery]
+mode = "configured-cli"
+allow_cli = true
+target = "google-photos-test-2-3"
+executable = "/ruta/entorno/bin/python"
+capability_args = ["-m", "media_library.gphotos_client", "--capabilities"]
+auth_args = ["-m", "media_library.gphotos_client", "--auth-check", "--state", "{state}", "--scope", "{scope}", "--target", "google-photos-test-2-3"]
+args = ["-m", "media_library.gphotos_client", "submit", "--state", "{state}", "--scope", "{scope}", "--target", "google-photos-test-2-3"]
+state_dir = "estado-uploader"
+backup_dir = "backup-estado-uploader"
+require_capture_date = true
+```
+
+State/backup deben ser disjuntos del origen, exportación, workspace y archivo.
+El backup privado contiene también la configuración OAuth y el estado del
+uploader: tratarlo como información confidencial, sin copiarlo al repositorio.
+
+# Pasos para cerrar 2.3
+
+1. Cuenta y lote autorizados: únicamente los dos derivados sintéticos y el
+   álbum propuesto. Revisar esos archivos antes de subirlos.
+2. Perfil privado preparado reutilizando la aplicación OAuth existente. En una
+   instalación nueva, elegir un proyecto propio con Photos Library API habilitada
+   y cliente de escritorio. No pegar secretos en el chat. Google exige OAuth
+   de usuario, no cuentas de servicio.[^oauth]
+3. Preparar estado vacío y realizar auth con el usuario presente. Revisar la
+   cuenta elegida y los scopes solicitados: appendonly, readonly.appcreateddata
+   y edit.appcreateddata. La lectura queda limitada a datos de la app; no permite
+   auditar toda la biblioteca personal.[^api]
+4. Guardar un TOML de entrega separado, planificar y aprobar su alcance. Registrar
+   hashes de derivados y job antes de submit. Observar el resultado real y
+   comprobar álbum, dos medios, orientación, fecha y reproducción en Google Photos.
+   Declarar entrega únicamente tras comprobar el conjunto completo; un resultado
+   parcial o incierto se reconcilia, sin repetir todo el lote automáticamente.
+5. Verificar backup de estado y reanudar sin otro submit. Contrastar antes/después
+   del álbum y del estado. No provocar una segunda carga para probar interrupción:
+   cubrir primero la ventana después de submit con evidencia suficiente para
+   reconciliar; cualquier nueva interacción remota debe conservar el alcance
+   autorizado. Registrar qué se observó y qué solo se simuló.
+
+No marcar 2.3 completa ni archivar el cambio mientras falten esas comprobaciones.
+Una declaración humana acredita la revisión declarada, sin convertirla en recibo
+API ni en verificación remota independiente.[^task][^protocol]
+
+[^adapter]: [Adaptador gphotos](../../src/media_library/gphotos_client.py).
+[^tests]: [Pruebas del wrapper con transporte simulado](../../tests/test_gphotos_client.py).
+[^protocol]: [Protocolo de entrega y recuperación](../delivery-protocol.md).
+[^task]: [Tareas de verified-export-and-delivery](../../openspec/changes/verified-export-and-delivery/tasks.md).
+[^api]: [Cambios oficiales de Photos API](https://developers.google.com/photos/support/updates).
+[^oauth]: [Configuración oficial de la aplicación](https://developers.google.com/photos/overview/configure-your-app).
+[^client]: [Implementación de push v6.0.0](https://github.com/gphotosuploader/gphotos-uploader-cli/blob/v6.0.0/internal/cli/push/push.go).
+[^filter]: [Filtro real v6.0.0 y su valor por defecto](https://github.com/gphotosuploader/gphotos-uploader-cli/blob/v6.0.0/internal/filter/filter.go).

@@ -27,8 +27,10 @@ El núcleo está implementado y verificado, pendiente de revisión sin archivar;
 [Vídeo validado](video-validado.md) integra normalización y compresión reales,
 con revisión visual 3.4 documentada sobre siete muestras aceptadas. [Exportación y entrega](exportacion-entrega.md)
 implementa recetas, derivados y auditoría reales, más protocolo de entrega y backup
-probados con transporte simulado. Su adaptador/autenticación real de gphotos 2.3
-sigue pendiente. Ningún cambio se ha archivado; no se han usado cuentas ni cargas reales.
+probados con transporte simulado. Incluye wrapper gphotos local; su
+[ensayo real 2.3](ensayo-google-photos.md) sigue pendiente de revisión final y backup.
+Ningún cambio se ha archivado. Autenticación real completada y dos medios sintéticos
+devueltos por el cliente, tras detectar/corregir el filtro que omitió el vídeo.
 
 Este paquete documenta los seis archivos Python que siguen en uso, tomando como
 referencia el commit indicado. El código tiene prioridad sobre el README cuando difieren.

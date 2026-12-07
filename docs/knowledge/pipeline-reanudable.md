@@ -124,8 +124,9 @@ Son reales el control de etapas, las pausas, planificación, estado, inventario,
 instalación segura e informes. Son declaraciones humanas la revisión de importación
 y la entrega web. Metadata usa lectura/selección/ExifTool/renombrado reales;
 normalización, compresión, exportación y auditoría local tienen servicios y
-validadores reales. Entrega tiene máquina de estados y backup; el adaptador
-específico/autenticación real de gphotos sigue pendiente. Los adaptadores que
+validadores reales. Entrega tiene máquina de estados, backup y wrapper gphotos
+con pruebas locales; su [ensayo real](ensayo-google-photos.md) autenticó y envió
+dos medios sintéticos y espera revisión final/backup. Los adaptadores que
 simulan servicios solo se inyectan en tests; el informe los identifica.[^adapters]
 
 La suite demuestra el recorrido completo con servicios simulados y operaciones

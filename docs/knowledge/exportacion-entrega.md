@@ -4,12 +4,14 @@ title: Exportación y entrega verificables
 description: Recetas, derivados, auditoría local, entrega optativa y pruebas remotas pendientes.
 tags: [actual, exportacion, entrega, recetas, recuperacion]
 status: draft
-x_analysis_date: "2026-11-15"
+x_analysis_date: "2026-12-07"
 sources:
   - id: export
     resource: ../../src/media_library/export_stage.py
   - id: delivery
     resource: ../../src/media_library/delivery_stage.py
+  - id: gphotos-adapter
+    resource: ../../src/media_library/gphotos_client.py
   - id: integration
     resource: ../../tests/test_delivery_pipeline_integration.py
   - id: photos-policy
@@ -124,8 +126,8 @@ entrega. La declaración humana no prueba presencia remota ni consulta APIs.
 alias de destino no secreto, ejecutable/argumentos y preflight explícitos. Está
 implementado el [protocolo de cliente con alcance limitado](../delivery-protocol.md).
 El cliente debe aceptar exactamente el manifiesto y acreditar capacidad y
-autenticación para ese alias. En esta sesión solo se ha probado con un proceso
-Python local **simulado**, sin sockets, cuentas ni cargas. El protocolo no convierte
+autenticación para ese alias. La máquina de estados y el wrapper gphotos solo se
+han probado con transporte **simulado**, sin sockets, cuentas ni cargas. El protocolo no convierte
 automáticamente un uploader arbitrario en un adaptador compatible.
 
 | Evidencia | Qué acredita |
@@ -242,13 +244,19 @@ configuración. La autenticación pide appendonly y scopes de datos creados por 
 app. Esto permite diseñar un adaptador aislado, pero no acredita autenticación,
 recibos ni limitación efectiva en una cuenta real.[^uploader][^uploader-scope][^uploader-auth]
 
-La tarea **2.3 permanece pendiente** para el adaptador específico de gphotos y su
-autenticación/compatibilidad real. No se ha ejecutado `auth`, `push` ni consultado
-cuentas. No usar directamente ese binario como si hablara el protocolo genérico.
-Un ensayo posterior autorizado deberá usar una cuenta/lote de prueba, configuración
-aislada con un único SourceFolder apuntando a las copias del scope, sin borrado,
-backend de secretos y estado identificados. Comprobar permisos, hashes/IDs enviados,
-recibos, interrupción/reconciliación y recuperación del backup sin duplicados.
+El [wrapper gphotos](../../src/media_library/gphotos_client.py) ya implementa el
+protocolo: versión fijada, perfil privado vinculado al estado, un único job con
+copias verificadas del scope, sin borrado y con backend file cifrado aislado.
+Preflight consulta álbumes accesibles creados por la app; el pipeline no inicia
+auth interactivo. Como v6 descarta IDs y puede continuar tras errores individuales,
+no se inventan recibos: incluso cero requiere revisión humana.
+
+La tarea **2.3 permanece pendiente** para autenticación, compatibilidad y ensayo
+real. Cuenta/lote sintético autorizados y auth completado con estado aislado;
+dos medios devueltos por el cliente, revisión final/backup pendientes. No usar directamente el binario
+como cliente del protocolo. El [procedimiento del ensayo](ensayo-google-photos.md)
+registra dos derivados sintéticos auditados, el fallo de filtro que omitió el vídeo,
+su compleción aislada y los pasos pendientes de revisión/backup sin duplicados.
 
 Desde el 31-03-2025, la API limita la lectura/gestión a datos creados por la app y
 retiró los scopes amplios anteriores; appendonly sigue permitiendo añadir medios.
@@ -260,7 +268,7 @@ y alternativa manual conservada. La [revisión de vídeo 3.4](revision-visual-rf
 también está verificada con alcance limitado; los nuevos lotes mantienen su
 aprobación. No se afirma equivalencia universal con Brute Force.
 Las [pruebas y estado de las cinco propuestas](verificacion.md) distinguen estas
-revisiones de la implementación y de los ensayos remotos aún no autorizados.
+revisiones de la implementación y del ensayo remoto autorizado aún pendiente.
 
 [^export]: [Exportador y auditor](../../src/media_library/export_stage.py).
 [^delivery]: [Máquina de estados de entrega](../../src/media_library/delivery_stage.py).

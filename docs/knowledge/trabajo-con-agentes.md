@@ -34,8 +34,10 @@ lo verificable con herramientas reales y tiene 11/11 tareas, incluido el
 afirma equivalencia universal Brute Force. `validated-video-compression` tiene
 13/13 tareas verificadas, incluida la corrección A/V y la
 [revisión visual 3.4](revision-visual-rf22.md) con alcance limitado. Exportación/entrega
-implementa recorrido local y protocolo con transporte simulado; su tarea 2.3 de
-adaptador/autenticación real sigue pendiente. Las fichas del [núcleo](nucleo-seguro.md), del
+implementa recorrido local, protocolo y wrapper gphotos con transporte simulado;
+su tarea 2.3 de [ensayo real](ensayo-google-photos.md) espera revisión final y backup,
+tras autenticar y completar el envío sintético autorizado.
+Las fichas del [núcleo](nucleo-seguro.md), del
 [proceso reanudable](pipeline-reanudable.md) y de [fechas y nombres](fechas-nombres.md),
 con sus contratos, [vídeo](video-validado.md) y [exportación/entrega](exportacion-entrega.md), describen el código actual.
 Ningún cambio se ha archivado.

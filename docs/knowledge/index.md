@@ -10,6 +10,7 @@ okf_version: "0.2"
 - [Vídeo validado](video-validado.md) - Normalización MP4, compresión real, validación, publicación recuperable y revisión visual de muestras completada.
 - [Revisión visual RF 22](revision-visual-rf22.md) - Siete muestras aceptadas, evidencia técnica y humana, diferencias con la captura y límites.
 - [Exportación y entrega verificables](exportacion-entrega.md) - Recetas, fuentes registradas, cobertura local, entrega optativa y pruebas remotas pendientes.
+- [Ensayo de Google Photos](ensayo-google-photos.md) - Wrapper limitado al manifiesto, lote sintético preparado y pasos de autenticación/carga pendientes.
 - [Política de tests del desarrollo](politica-tests.md) - Pruebas automatizadas proporcionadas al riesgo y mantenibles para los cambios previstos.
 
 - [Alcance y procedencia](alcance.md) - Cómo interpretar esta documentación y distinguir observaciones de propuestas.

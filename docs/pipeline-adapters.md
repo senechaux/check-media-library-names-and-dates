@@ -25,7 +25,7 @@ importación es una barrera global humana antes del inventario.
 | Compresión | `VideoAdapter` real: perfil reproducible, HandBrake, validación técnica, fechas y ahorro | Calidad visual requiere declaración humana |
 | Instalación | `InstallationAdapter` real: candidato → replace o substitute, backup y recuperación; metadata ya aplicada no se repite; revisión visual separada para vídeo | Limpieza por operación completa |
 | Exportación/auditoría | `ExportAdapter` y `AuditAdapter`: receta, fuente registrada, validación, vigencia y cobertura global | Formatos/políticas no cubiertos conservan pausa |
-| Entrega | `DeliveryAdapter`: disabled/manual o protocolo CLI con opt-in, alcance, reconciliación y backup | Autenticación real de gphotos pendiente; transporte simulado en tests |
+| Entrega | `DeliveryAdapter`: disabled/manual o protocolo CLI; wrapper gphotos 6.0.0 con estado aislado y alcance verificado | Ensayo real de dos medios pendiente de revisión final/backup; transporte simulado en tests |
 
 Los adaptadores simulados están **solo en tests** y se inyectan por Python con
 `main(..., adapters={etapa: adaptador})` o `Pipeline(..., adapters=...)`. No hay
@@ -150,3 +150,5 @@ de archivo. Véase el [protocolo de cliente](delivery-protocol.md).
 Los tests de exportación usan Pillow, ExifTool, HandBrake y FFmpeg reales. El
 recorrido final usa esos adaptadores locales reales con transporte remoto simulado;
 no demuestra autenticación ni compatibilidad de una cuenta de Google Photos.
+El [wrapper específico y su ensayo](knowledge/ensayo-google-photos.md) documentan
+perfil privado, tokens cifrados aislados, límite de versión y falta de recibos.
