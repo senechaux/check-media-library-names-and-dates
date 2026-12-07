@@ -204,8 +204,10 @@ declaraciones humanas no acreditan calidad visual real.
 
 El [protocolo configured-cli](docs/delivery-protocol.md) requiere opt-in, cliente
 capaz de limitarse al manifiesto, preflight y alias de destino explícitos. Se ha
-probado con un cliente local simulado. **No hay un adaptador de gphotos validado
-con una cuenta real**: su versión 6.0.0 se inspeccionó sin autenticar ni subir.
+probado con transporte simulado. El wrapper optativo
+`python -m media_library.gphotos_client` limita gphotos-uploader-cli 6.0.0 al
+manifiesto y mantiene aislado su estado. **Falta validarlo con una cuenta real**;
+no se ha autenticado ni subido contenido. Su uso se explica en el protocolo.
 Sin recibos completos, el éxito del comando pide confirmación humana; ante un
 resultado incierto no se repite automáticamente, tampoco desde otra ejecución
 equivalente o cambiando el comando. Reconciliar antes de autorizar un intento.
@@ -240,7 +242,8 @@ con las apps y sus límites documentados; permanece sin archivar.
 A/V, duración/cobertura de imagen independiente del audio y revisión visual 3.4
 con alcance de muestras documentado. Ningún cambio se ha archivado.
 `verified-export-and-delivery` tiene 16/17 tareas verificadas: lo verificable local y el
-protocolo de entrega; su tarea 2.3 de adaptador/autenticación real sigue pendiente.
+protocolo y wrapper gphotos local; su tarea 2.3 de autenticación y ensayo real
+sigue pendiente.
 La [verificación de las cinco propuestas](docs/knowledge/verificacion.md) enumera
 pruebas locales, revisiones humanas y ensayos remotos pendientes.
 

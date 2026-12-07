@@ -2,7 +2,8 @@
 
 El transporte se habilita explícitamente. Un cliente local de confianza debe
 limitarse al manifiesto; este protocolo no es una adaptación automática de
-gphotos-uploader-cli. No se ha probado ninguna cuenta ni carga real.
+un uploader arbitrario. Existe un wrapper optativo para gphotos-uploader-cli
+6.0.0, probado localmente sin cuenta ni carga real.
 
 Ejemplo alternativo de configuración, con un adaptador que implemente el contrato:
 
@@ -49,8 +50,8 @@ identidad lógica, receta, ruta relativa, hash y `path` a la copia aprobada. El
 cliente solo puede enviar esos paths tras comprobar sus hashes; no debe recorrer
 otras carpetas ni borrar archivos. `source_export` conserva la correspondencia
 con el exportado auditado; ninguna ruta del archivo de originales forma parte
-del alcance. Para gphotos haría falta un wrapper revisado que genere una
-configuración aislada con exactamente ese árbol y sin otros jobs.
+del alcance. El wrapper gphotos genera una configuración aislada con copias
+verificadas exclusivamente de ese árbol y sin otros jobs.
 
 Si el adaptador proporciona recibos, los escribe en `{receipts}`:
 
@@ -94,3 +95,41 @@ DELIVERED se persiste antes de respaldar el estado. Un fallo posterior reintenta
 el backup y no submit. Las copias privadas verificadas y su recibo se conservan;
 si cambian, la ejecución requiere revisión. Los tests de este contrato usan
 exclusivamente un script Python local simulado, sin red ni cuentas.
+
+## Wrapper gphotos 6.0.0
+
+El módulo [gphotos_client](../src/media_library/gphotos_client.py) se configura
+como `executable="/ruta/python"`. Usar estos argumentos, con el paquete instalado:
+
+```toml
+capability_args = ["-m", "media_library.gphotos_client", "--capabilities"]
+auth_args = ["-m", "media_library.gphotos_client", "--auth-check", "--state", "{state}", "--scope", "{scope}", "--target", "alias-no-secreto"]
+args = ["-m", "media_library.gphotos_client", "submit", "--state", "{state}", "--scope", "{scope}", "--target", "alias-no-secreto"]
+```
+
+State contiene un `adapter.json` privado, con exactamente target, account,
+client_id, client_secret, album y executable (ruta absoluta del uploader).
+El directorio debe ser 0700 y el perfil 0600, propiedad del usuario. Mantener
+credenciales fuera de TOML, argumentos, logs y Git. Un binding fija el perfil:
+cambiarlo en el mismo estado requiere revisión, no una continuación silenciosa.
+
+`python -m media_library.gphotos_client prepare --state /ruta/estado` comprueba
+la versión y prepara una configuración con carpeta vacía, sin autenticar.
+Solo con cuenta y lote autorizados, ejecutar `auth --state /ruta/estado` fuera
+del pipeline y completar el consentimiento en Google. El backend `file`
+mantiene tokens cifrados aislados; guardar su clave por separado. Preflight y
+submit necesitan `GPHOTOS_CLI_TOKENSTORE_KEY` heredada del entorno. No poner su
+valor literal en el comando o en archivos del repositorio.
+
+Preflight consulta únicamente los álbumes accesibles de la aplicación con
+`list albums`; descarta la salida. El correo del perfil no demuestra qué cuenta
+se eligió en Google: comprobarla al autenticar y revisar la entrega. Submit
+rechaza enlaces, copias cambiadas y elementos ajenos a la carpeta del job, y
+ejecuta push con un único SourceFolder y sin borrado.
+
+v6.0.0 descarta IDs de carga y continúa tras ciertos errores individuales: no
+se generan recibos. Incluso con cero, el pipeline pausa para revisión humana.
+Ante fallo/interrupción conserva incertidumbre sin reenvío automático. El backup
+privado incluye configuración OAuth y tokens cifrados, no la clave del entorno.
+Las [pruebas del wrapper](../tests/test_gphotos_client.py) usan un uploader
+simulado; no acreditan todavía autenticación ni carga real.

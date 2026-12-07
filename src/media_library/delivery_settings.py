@@ -24,7 +24,9 @@ def parse_delivery_settings(raw,base):
     executable=value["executable"]
     if executable is not None:
         if not isinstance(executable,str) or not executable or "\0" in executable:raise ValueError("Ejecutable delivery inválido")
-        if "/" in executable:value["executable"]=str((base/executable).resolve())
+        # Resolver el enlace bin/python de un venv cambia sys.prefix y pierde
+        # sus paquetes. Absolutizar la ruta conservando el ejecutable elegido.
+        if "/" in executable:value["executable"]=str((base/executable).absolute())
     for key in ("state_dir","backup_dir"):
         if value[key] is not None:
             if not isinstance(value[key],str) or not value[key] or "\0" in value[key]:raise ValueError("Ruta delivery inválida")
