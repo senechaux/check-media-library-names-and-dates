@@ -28,15 +28,21 @@ assert value['SecretsBackendType']=='file'
 assert len(value['Jobs'])==1
 job=value['Jobs'][0]
 assert job['DeleteAfterUpload'] is False
-assert job['IncludePatterns']==job['ExcludePatterns']==[]
+assert job['ExcludePatterns']==[]
 assert Path(job['SourceFolder']).is_relative_to(config.parent)
 if command[0]=='list':
     print('SYNTHETIC_SECRET_MUST_NOT_BE_LOGGED')
     sys.exit(int(os.environ.get('STUB_AUTH_CODE','0')))
 assert command==['push']
 __import__('time').sleep(float(os.environ.get('STUB_PUSH_DELAY','0')))
+def included(path):
+    # Semántica pública de filter.Compile v6: vacío selecciona solo imágenes.
+    patterns=job['IncludePatterns'] or ['_IMAGE_EXTENSIONS_']
+    return ('_ALL_FILES_' in patterns
+            or ('_IMAGE_EXTENSIONS_' in patterns and path.suffix=='.jpg')
+            or ('_ALL_VIDEO_FILES_' in patterns and path.suffix=='.mp4'))
 payload={p.name:__import__('hashlib').sha256(p.read_bytes()).hexdigest()
-         for p in Path(job['SourceFolder']).iterdir()}
+         for p in Path(job['SourceFolder']).iterdir() if included(p)}
 counter=config.parent/'submits.json'
 previous=json.loads(counter.read_text()) if counter.exists() else []
 counter.write_text(json.dumps(previous+[payload]))
@@ -87,6 +93,15 @@ def test_real_wrapper_protocol_copies_exact_scope_without_receipts_or_secret_out
     assert not (scope_path.parent / "receipts.json").exists()
     assert "SYNTHETIC_SECRET" not in str(result) + str(capsys.readouterr())
     assert all(Path(i["path"]).exists() for i in scope["files"])
+
+
+def test_video_only_scope_does_not_send_photo_from_same_input_folder(case):
+    state, scope_path, scope = case
+    scope["files"] = [i for i in scope["files"] if i["path"].endswith(".mp4")]
+    scope_path.write_text(json.dumps(scope))
+    result = DeliveryClient(settings(state)).submit({"scope": str(scope_path), "state": str(state)})
+    assert result["command_succeeded"]
+    assert json.loads((state / "submits.json").read_text()) == [{"1.mp4": scope["files"][0]["sha256"]}]
 
 
 @pytest.mark.parametrize("fault", ["outside", "symlink", "hash", "duplicate", "extra", "nested", "destination-link", "destination-changed"])
@@ -203,7 +218,7 @@ def test_installed_gphotos_prepares_without_authentication_or_upload(case):
 @pytest.mark.parametrize("push_code", [0, 7])
 def test_pipeline_wrapper_pauses_and_resumes_without_repeating_submit(case, config_file, monkeypatch, push_code):
     # Exportación/ExifTool reales; el único transporte es el ejecutable simulado.
-    from export_support import configure_export, make_jpeg, run_real
+    from export_support import configure_export, make_jpeg, make_video, run_real
     from media_library.exiftool import ExifTool
     from pipeline_support import ScriptConsole
     import shutil
@@ -214,6 +229,7 @@ def test_pipeline_wrapper_pauses_and_resumes_without_repeating_submit(case, conf
     state, _, _ = case
     config = configure_export(config_file, ExifTool(executable), metadata=True)
     make_jpeg(config.source / "2026-01-02 04.04.05.JPG", exif=True)
+    make_video(config.source / "2026-01-02 04.04.06.mp4", codec="libx264", audio=True)
     options = {**settings(state), "mode": "configured-cli", "allow_cli": True,
                "state_dir": str(state), "backup_dir": str(state.parent / "backup"),
                "require_capture_date": True}
@@ -226,6 +242,9 @@ def test_pipeline_wrapper_pauses_and_resumes_without_repeating_submit(case, conf
     assert report["delivery"]["state"] == ("COMMAND_SUCCEEDED" if push_code == 0 else "UNCERTAIN")
     counter = state / "submits.json"
     assert len(json.loads(counter.read_text())) == 1
+    payload = json.loads(counter.read_text())[0]
+    assert {Path(name).suffix for name in payload} == {".jpg", ".mp4"}
+    assert set(payload.values()) == {item["sha256"] for item in report["coverage"]["exported"]}
     code, again = run_real(config_file, "--resume", report["run_id"])
     assert code == 2 and len(json.loads(counter.read_text())) == 1
     decision = "delivery_confirmed=true" if push_code == 0 else "delivery_resolution=delivered"

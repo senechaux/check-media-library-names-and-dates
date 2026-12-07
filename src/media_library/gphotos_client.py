@@ -114,7 +114,9 @@ def configure(state, value, folder):
         "APIAppCredentials": {"ClientID": value["client_id"], "ClientSecret": value["client_secret"]},
         "Account": value["account"], "SecretsBackendType": "file",
         "Jobs": [{"SourceFolder": str(folder), "Album": "name:" + value["album"],
-                  "DeleteAfterUpload": False, "IncludePatterns": [], "ExcludePatterns": []}],
+                  # Vacío significa solo imágenes en v6. La carpeta ya contiene
+                  # exclusivamente las copias acreditadas del manifiesto.
+                  "DeleteAfterUpload": False, "IncludePatterns": ["_ALL_FILES_"], "ExcludePatterns": []}],
     })
     return config
 

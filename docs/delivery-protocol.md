@@ -126,6 +126,8 @@ Preflight consulta únicamente los álbumes accesibles de la aplicación con
 se eligió en Google: comprobarla al autenticar y revisar la entrega. Submit
 rechaza enlaces, copias cambiadas y elementos ajenos a la carpeta del job, y
 ejecuta push con un único SourceFolder y sin borrado.
+El job usa `_ALL_FILES_` sobre esa carpeta acreditada: en v6 una lista de
+inclusiones vacía selecciona únicamente imágenes y omite los vídeos.
 
 v6.0.0 descarta IDs de carga y continúa tras ciertos errores individuales: no
 se generan recibos. Incluso con cero, el pipeline pausa para revisión humana.
