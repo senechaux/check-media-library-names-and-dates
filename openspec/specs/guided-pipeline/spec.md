@@ -1,4 +1,10 @@
-## ADDED Requirements
+# guided-pipeline Specification
+
+## Purpose
+
+Coordinar el tratamiento de la biblioteca con un único comando, un plan aprobado, etapas explícitas y pausas validables, conservando el progreso y las decisiones para reanudar sin repetir operaciones acreditadas.
+
+## Requirements
 
 ### Requirement: Entrada única y etapas explícitas
 El sistema SHALL permitir ejecutar el alcance configurado con `python3 -m media_library run --config <archivo>` desde cualquier carpeta y mostrar las etapas habilitadas y sus resultados.

@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+- **Archivo de resumable-pipeline**: 11/11 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/guided-pipeline/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-resumable-pipeline/`.
+
 - **Archivo de safe-execution-core**: 15/15 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/safe-execution/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-safe-execution-core/`.
 
 - **Cierre de entrega 2.3**: El usuario confirmó «Ok, el vídeo ya se ve en Google Photos». Se registra aceptación de reproducción en contexto, sin atribuir comprobación explícita de sonido/duración remotos; GET ya había acreditado las fechas exactas. El job quedó DELIVERED con evidencia de comando y declaración humana, conservando el envío parcial y la compleción externa del vídeo en el historial.
