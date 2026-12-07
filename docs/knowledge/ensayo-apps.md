@@ -10,7 +10,7 @@ sources:
     resource: evidence/compatibilidad-apps-2026-12-05.json
     title: Matriz del ensayo y procedencia de las observaciones
   - id: task
-    resource: ../../openspec/changes/metadata-and-naming/tasks.md
+    resource: ../../openspec/changes/archive/2026-12-07-metadata-and-naming/tasks.md
   - id: service
     resource: ../../src/media_library/metadata_stage.py
   - id: settings
@@ -108,6 +108,6 @@ La automatización mantiene su escritura selectiva y su recorrido manual para
 casos no acreditados; no se ha archivado el cambio.[^task][^service]
 
 [^evidence]: [Matriz de resultados y procedencia](evidence/compatibilidad-apps-2026-12-05.json).
-[^task]: [Tareas de metadata-and-naming](../../openspec/changes/metadata-and-naming/tasks.md).
+[^task]: [Tareas de metadata-and-naming](../../openspec/changes/archive/2026-12-07-metadata-and-naming/tasks.md).
 [^service]: [Servicio de metadatos y alternativa manual](../../src/media_library/metadata_stage.py).
 [^settings]: [Transcripción de las capturas](herramientas-externas.md).

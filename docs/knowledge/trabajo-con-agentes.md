@@ -62,7 +62,7 @@ lo consume. Rebasar/integrar cambios pequeños, sin dos agentes editando a la ve
 Prompt inicial sugerido para la siguiente sesión:
 
 > Revisa `docs/knowledge/fechas-nombres.md`, `docs/knowledge/ensayo-apps.md` y los
-> artefactos de `openspec/changes/metadata-and-naming/`. Contrasta la evidencia
+> artefactos de `openspec/changes/archive/2026-12-07-metadata-and-naming/`. Contrasta la evidencia
 > del ensayo 3.3 y sus límites con los contratos y la implementación. Conserva
 > la alternativa manual; las coincidencias de estas muestras no acreditan
 > equivalencia universal Brute Force ni justifican operaciones sobre originales personales.

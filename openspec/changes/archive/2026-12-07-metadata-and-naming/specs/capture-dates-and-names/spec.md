@@ -1,3 +1,7 @@
+## Purpose
+
+Auditar y corregir fechas y nombres de fotos y vídeos mediante fuentes temporales explícitas, comparación por precisión y zona horaria, escritura verificada y renombrados recuperables que conserven los medios.
+
 ## ADDED Requirements
 
 ### Requirement: Fechas válidas y comparación por precisión

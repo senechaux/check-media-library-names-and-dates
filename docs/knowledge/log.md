@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+- **Archivo de metadata-and-naming**: 11/11 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/capture-dates-and-names/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-metadata-and-naming/`.
+
 - **Archivo de resumable-pipeline**: 11/11 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/guided-pipeline/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-resumable-pipeline/`.
 
 - **Archivo de safe-execution-core**: 15/15 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/safe-execution/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-safe-execution-core/`.
