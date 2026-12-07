@@ -7,8 +7,8 @@ okf_version: "0.2"
 - [Proceso reanudable implementado](pipeline-reanudable.md) - Comando run, alcance, aprobación, pausas, recuperación y límites de integración.
 - [Fechas y nombres implementados](fechas-nombres.md) - Fechas, decisiones explícitas, ExifTool selectivo, renombrados y ensayo local de compatibilidad.
 - [Ensayo de Attributes, Rename y Photos](ensayo-apps.md) - Comprobaciones técnicas, confirmaciones humanas y límites sobre seis muestras sintéticas.
-- [Vídeo validado](video-validado.md) - Normalización MP4, compresión real, validación, publicación recuperable y revisión visual pendiente.
-- [Revisión visual RF 22](revision-visual-rf22.md) - Aprobaciones del piloto reutilizadas, muestras complementarias y decisiones humanas pendientes.
+- [Vídeo validado](video-validado.md) - Normalización MP4, compresión real, validación, publicación recuperable y revisión visual de muestras completada.
+- [Revisión visual RF 22](revision-visual-rf22.md) - Siete muestras aceptadas, evidencia técnica y humana, diferencias con la captura y límites.
 - [Exportación y entrega verificables](exportacion-entrega.md) - Recetas, fuentes registradas, cobertura local, entrega optativa y pruebas remotas pendientes.
 - [Política de tests del desarrollo](politica-tests.md) - Pruebas automatizadas proporcionadas al riesgo y mantenibles para los cambios previstos.
 

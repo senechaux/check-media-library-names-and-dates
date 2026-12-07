@@ -23,7 +23,8 @@ acreditan recuperación ante pérdida física de alimentación ni eliminan las
 carreras con editores externos entre la última comprobación y replace/unlink.
 Las revisiones históricas siguientes no incluyen el posterior
 [ensayo metadata 3.3](ensayo-apps.md), ya registrado con alcance limitado.
-Se mantienen pendientes vídeo 3.4 y entrega 2.3; no se archiva nada.
+La [revisión visual de vídeo 3.4](revision-visual-rf22.md) también está registrada
+con alcance limitado. Se mantiene pendiente entrega 2.3; no se archiva nada.
 
 # 1. Bloqueo del origen (P1)
 

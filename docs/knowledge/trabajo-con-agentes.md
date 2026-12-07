@@ -32,7 +32,8 @@ verificadas, pendientes de revisión sin archivar. `metadata-and-naming` impleme
 lo verificable con herramientas reales y tiene 11/11 tareas, incluido el
 [ensayo local de apps](ensayo-apps.md) de 3.3. Mantiene alternativa manual y no
 afirma equivalencia universal Brute Force. `validated-video-compression` tiene
-12/13 tareas verificadas, incluida la corrección A/V, con muestra visual 3.4 pendiente. Exportación/entrega
+13/13 tareas verificadas, incluida la corrección A/V y la
+[revisión visual 3.4](revision-visual-rf22.md) con alcance limitado. Exportación/entrega
 implementa recorrido local y protocolo con transporte simulado; su tarea 2.3 de
 adaptador/autenticación real sigue pendiente. Las fichas del [núcleo](nucleo-seguro.md), del
 [proceso reanudable](pipeline-reanudable.md) y de [fechas y nombres](fechas-nombres.md),
@@ -78,7 +79,7 @@ inyectados en otro worktree sin ejecutar el proceso sobre originales personales.
 | P1 | ¿Qué fecha manda? | `review` por defecto; elegir por lote/archivo. No hace falta imponer una única dirección. |
 | P1 | «720p» en vertical | Recomendada 720×1280; `height-720` si se prefiere el tamaño visual aproximado de la captura. |
 | P1 | «30 frames» | PFR <=30, como la captura; CFR 30 si se desea tasa constante. |
-| P1 | Calidad y ahorro | RF 22 es una propuesta inicial, no un ajuste inferido de la captura; revisar una muestra. |
+| P1 | Calidad y ahorro | RF 22 revisado en siete muestras; mantener decisión por lote y las diferencias con la captura. |
 | P1 | Zona de fechas sin offset | Elección explícita, sin zona predeterminada; revisar lotes de viajes y resolver DST antes de escribir. |
 | P1 | Compatibilidad Apple Photos | Ensayo local registrado con coincidencias declaradas para sus muestras; conservar alternativa manual y límites de compatibilidad. |
 | P2 | Carga de Google Photos | Manual inicialmente; activar CLI solo tras comprobar versión, alcance y evidencia. |

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recorded_on": "2026-12-05",
   "task": "validated-video-compression/3.4",
-  "status": "awaiting_human_review_of_cases_10_11",
+  "status": "human_accepted_for_reviewed_cases",
   "production_code_commit": "56b87975638db97f29f8f5646c1796a14a25c51b",
   "profile": "archive-720p30",
   "quality_rf": 22,
@@ -303,8 +303,10 @@
         "verified": true
       },
       "av_timing_method": "decoded-presentation:v2",
-      "human_review": "pending",
-      "source_description": "Patrón testsrc2 generado a 1080p/24, rejilla fina, luminancia reducida de forma controlada y ruido; sin cámara ni medios personales."
+      "human_review": "accepted_by_user",
+      "source_description": "Patrón testsrc2 generado a 1080p/24, rejilla fina, luminancia reducida de forma controlada y ruido; sin cámara ni medios personales.",
+      "acceptance_statement": "Los acepto",
+      "accepted_on": "2026-12-07"
     },
     {
       "case": "11",
@@ -374,8 +376,10 @@
         "verified": true
       },
       "av_timing_method": "decoded-presentation:v2",
-      "human_review": "pending",
-      "source_description": "Patrón testsrc2 generado a 1080p/60 con fotogramas distintos; no es una toma de cámara nativa a 60 FPS. Cuadro blanco y tonos periódicos orientan la escucha/comparación."
+      "human_review": "accepted_by_user",
+      "source_description": "Patrón testsrc2 generado a 1080p/60 con fotogramas distintos; no es una toma de cámara nativa a 60 FPS. Cuadro blanco y tonos periódicos orientan la escucha/comparación.",
+      "acceptance_statement": "Los acepto",
+      "accepted_on": "2026-12-07"
     }
   ],
   "generation": {
@@ -447,6 +451,51 @@
     "aprobaciones-piloto.json": "5c753780712a6aaece9ef8a2eca2a560b463e675d5086b64836765e30e79c683",
     "generacion.json": "1995c17d7cd485335d495a19415567c8ebe90173c24fa66c0fd8c0f40f0acb69",
     "inicio.json": "5a3b3fbe1820682e73289e7c754b84724f1cff73ecf454a4cd7605f6b0d0f9b0",
-    "revision-pendiente.json": "e3bf248ca5662ed0bb293337de8c87643c989c3b1aaf2dcacdce73f1767da3b9"
+    "revision-pendiente.json": "e3bf248ca5662ed0bb293337de8c87643c989c3b1aaf2dcacdce73f1767da3b9",
+    "aceptacion-visual.json": "1e59fdfea236d5dce970ebc7269382bd62e7d14b6858da4202719981f2b787e2"
+  },
+  "accepted_on": "2026-12-07",
+  "human_acceptance": {
+    "recorded_on": "2026-12-07",
+    "user_statement": "Los acepto",
+    "method": "explicit_human_acceptance",
+    "scope": "Casos 10 oscuro-detalle y 11 movimiento-textura-60fps: candidatos archive-720p30 RF 22 señalados para comparación con sus referencias",
+    "criteria_requested": [
+      "detalle en sombras y textura",
+      "bloques y bandas",
+      "fluidez",
+      "sincronía perceptual en el caso con audio"
+    ],
+    "cases": [
+      {
+        "case": "10",
+        "candidate_sha256": "139257cdf7f852f77e5ccb14f9feee6f29e810746aa083cf5e81aedc8bf55d81",
+        "reference_sha256": "bbb8dd4a9fd54aea5585ce2343d0e05e2d3b4452e05ec67b72ceddbab3016061",
+        "accepted": true
+      },
+      {
+        "case": "11",
+        "candidate_sha256": "48b949299a2b7ad7b9f759c0d31bd0351d130843e4d6031ae1a858eaf70bb727",
+        "reference_sha256": "fdc20d2d7ab42c6df9732b8cf5f87187b2c4c3aec3657df58a5894255ca39945",
+        "accepted": true
+      }
+    ],
+    "independent_perceptual_measurement": false,
+    "profile_hash": "580a028d35b1c228c05cb11d50c67c213e7dae1102b54ef490919656d8abc5b4",
+    "prior_five_approvals_preserved": true,
+    "original_pilot_unchanged": true,
+    "frozen_configs_unchanged": true,
+    "global_quality_reviewed_remains_false": true,
+    "automatic_approval_for_future_batches": false,
+    "no_new_encoding_or_publication": true
+  },
+  "conclusion": {
+    "accepted_library_samples": 7,
+    "rf_22_retained_as_initial_quality": true,
+    "scope": "Solo las muestras y versiones registradas; los complementos son sintéticos y no tomas nativas de cámara",
+    "future_batch_approval_automatic": false,
+    "production_code_or_presets_changed": false,
+    "screenshot_identity_claimed": false,
+    "camera_native_60fps_tested": false
   }
 }

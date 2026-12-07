@@ -25,7 +25,7 @@ El núcleo está implementado y verificado, pendiente de revisión sin archivar;
 `metadata-and-naming` tiene 11/11 tareas verificadas, con el
 [ensayo local de apps](ensayo-apps.md) documentado y alternativa manual conservada.
 [Vídeo validado](video-validado.md) integra normalización y compresión reales,
-con revisión visual 3.4 pendiente. [Exportación y entrega](exportacion-entrega.md)
+con revisión visual 3.4 documentada sobre siete muestras aceptadas. [Exportación y entrega](exportacion-entrega.md)
 implementa recetas, derivados y auditoría reales, más protocolo de entrega y backup
 probados con transporte simulado. Su adaptador/autenticación real de gphotos 2.3
 sigue pendiente. Ningún cambio se ha archivado; no se han usado cuentas ni cargas reales.

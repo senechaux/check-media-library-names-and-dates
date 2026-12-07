@@ -148,7 +148,7 @@ si se fija su ejecutable; para ExifTool usar `["-ver"]`. Aumentar
 Para este alcance, habilitar `normalize`, `compression` e `installation` en auto,
 elegir las fechas con `[dates]` y deshabilitar import_review/export/audit/delivery.
 La tabla `[video]` del ejemplo controla el perfil real. Usa umbral >=50.000.000
-bytes, H.264, RF 22 propuesto, SAR 1:1 y PFR hasta 30 FPS. `frame_rate_mode="cfr"`
+bytes, H.264, RF 22 como calidad inicial revisada, SAR 1:1 y PFR hasta 30 FPS. `frame_rate_mode="cfr"`
 solicita 30 constantes. Conserva la proporción visual con límites según orientación,
 sin recorte ni ampliación; contempla rotación y SAR. MOV compatible puede remuxarse
 por debajo del umbral; si necesita recodificar, combina normalización/compresión
@@ -159,7 +159,9 @@ FFmpeg, copiando el vídeo de HandBrake al multiplexar.
 Tras revisar una muestra representativa, `decidir quality_reviewed=true` seguido
 de `comprobar` guarda una declaración humana. Las pruebas técnicas no acreditan
 calidad visual. Deshabilitar installation permite conservar candidatos para revisión
-sin sustituir originales. RF 22 sigue pendiente de esa revisión (tarea 3.4).
+sin sustituir originales. La [revisión 3.4 de RF 22](docs/knowledge/revision-visual-rf22.md)
+registra siete muestras aceptadas por el usuario; conserva la aprobación por
+lote y los límites de las fuentes y versiones ensayadas.
 
 La publicación verifica fechas, contenido decodificable, geometría, duración,
 FPS, pistas, ahorro y backup antes de retirar el original. Un resultado sin el
@@ -234,9 +236,9 @@ El [plan de automatización](docs/knowledge/automatizacion.md) propone un comand
 están implementados y verificados, pendientes de revisión sin archivar;
 `metadata-and-naming` tiene 11/11 tareas verificadas, incluido el ensayo local
 con las apps y sus límites documentados; permanece sin archivar.
-`validated-video-compression` tiene 12/13 tareas verificadas, incluidas sincronización
-A/V y duración/cobertura de imagen independiente del audio; resta la revisión
-visual 3.4. Ningún cambio se ha archivado.
+`validated-video-compression` tiene 13/13 tareas verificadas, incluidas sincronización
+A/V, duración/cobertura de imagen independiente del audio y revisión visual 3.4
+con alcance de muestras documentado. Ningún cambio se ha archivado.
 `verified-export-and-delivery` tiene 16/17 tareas verificadas: lo verificable local y el
 protocolo de entrega; su tarea 2.3 de adaptador/autenticación real sigue pendiente.
 La [verificación de las cinco propuestas](docs/knowledge/verificacion.md) enumera

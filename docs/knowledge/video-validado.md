@@ -1,10 +1,10 @@
 ---
 type: Reference
 title: Normalización y compresión de vídeo implementadas
-description: Perfil reproducible, validación técnica, publicación recuperable y revisión visual pendiente.
+description: Perfil reproducible, validación técnica, publicación recuperable y revisión visual limitada a muestras registradas.
 tags: [actual, video, handbrake, ffmpeg, recuperacion]
 status: draft
-x_analysis_date: "2026-11-15"
+x_analysis_date: "2026-12-07"
 sources:
   - id: planning
     resource: ../../src/media_library/video_plan.py
@@ -42,7 +42,7 @@ La tabla opcional `[video]` se congela con el resto del TOML. Valores iniciales:
 min_bytes = 50000000
 profile = "archive-720p30" # Alternativa: height-720.
 frame_rate_mode = "pfr"   # cfr solicita 30 FPS constantes.
-quality = 22             # RF propuesto, pendiente de revisión visual humana.
+quality = 22             # RF revisado en muestras; cada lote conserva su aprobación.
 encoder_preset = "fast"
 audio_encoder = "ffmpeg_aac"
 min_savings_bytes = 1
@@ -165,7 +165,7 @@ intermedios y copias manuales propios cuyos hashes aún coincidan. Conserva
 presets, backups y pendientes; no borra carpetas completas. El candidato puede
 desaparecer después de limpiar sin invalidar la publicación acreditada.[^pipeline]
 
-# Requisitos y comprobaciones pendientes
+# Requisitos, revisión visual y límites
 
 Se requieren Python >=3.11, HandBrakeCLI, FFmpeg/ffprobe y ExifTool en PATH o
 declarados en `[tools]`. Probados Python 3.12.15, HandBrakeCLI 1.11.2,
@@ -174,16 +174,17 @@ subproceso y espacio para candidato, intermedio de audio, archivo y publicación
 La versión de HandBrake debe admitir importación JSON y las opciones del perfil;
 si falta herramienta/capacidad se conserva la pausa.
 
-La tarea 3.4 permanece pendiente: con copias locales no personales, comparar
-original/candidato en un reproductor
-fiable, con la misma visualización, en muestras horizontales, verticales,
-rotadas, oscuras y de movimiento/textura; revisar detalle, artefactos, fluidez y
-sincronía A/V. Registrar perfil/RF, versiones, hashes y decisión humana antes de
-aplicar al lote. Las pruebas sintéticas técnicas no acreditan esa calidad.
-La [revisión RF 22 preparada](revision-visual-rf22.md) reutiliza las cinco
-aprobaciones de biblioteca del piloto y añade dos candidatos sintéticos de
-oscuridad y movimiento/textura con el mismo perfil. Ambos pasan validación
-técnica, pero sus decisiones visuales humanas siguen pendientes.
+La tarea **3.4 está verificada** mediante la [revisión RF 22](revision-visual-rf22.md):
+cinco aprobaciones de biblioteca del piloto y dos candidatos sintéticos de
+oscuridad y movimiento/textura aceptados explícitamente el 2026-12-07. Son siete
+muestras con la misma huella de perfil, versiones y hashes registrados. La
+aceptación es una decisión humana; las pruebas técnicas no miden esa calidad.
+El cambio queda en 13/13, sin archivar.
+
+RF 22 se mantiene como calidad inicial revisada con ese alcance. Las fuentes
+complementarias son sintéticas y no acreditan tomas de cámara nativas a 60 FPS.
+Los nuevos lotes conservan su revisión y su decisión persistente antes de
+publicar; la configuración inicial `quality_reviewed=false` permanece intacta.
 RF 22, AAC de FFmpeg y el vertical cuadrado difieren de ajustes no visibles o del
 vertical anamórfico 405×720 de la captura; no se afirma equivalencia exacta.
 

@@ -90,7 +90,8 @@ preset. No se pueden recuperar exactamente desde ella.[^handbrake]
 Implementado en [vídeo validado](video-validado.md): MP4 H.264, hasta 30 FPS PFR,
 SAR 1:1, sin recorte ni ampliación, encajando el tamaño visual en 1280×720
 si es apaisado y 720×1280 si es vertical. Ejemplos: 1920×1080 → 1280×720;
-1080×1920 → 720×1280. La revisión visual del RF propuesto sigue pendiente.
+1080×1920 → 720×1280. La [revisión RF 22](revision-visual-rf22.md) registra siete muestras aceptadas
+y mantiene explícitas las diferencias con la captura y los límites del ensayo.
 Un perfil alternativo `height-720` reproduce aproximadamente los 405×720
 visuales de la captura, redondeando dimensiones a valores admitidos por x264.
 Ofrecer CFR 30 como opción explícita si se quieren exactamente 30 frames/s.

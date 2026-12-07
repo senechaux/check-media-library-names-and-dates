@@ -1,5 +1,11 @@
 # Historial del conocimiento
 
+## 2026-12-07
+
+- **Cierre de vídeo 3.4**: El usuario aceptó los candidatos complementarios oscuro y de movimiento/textura («Los acepto»). Se conservan las cinco aprobaciones del piloto: siete muestras de biblioteca aceptadas con el mismo perfil RF 22. Revalidados hashes de referencias, candidatos y piloto previo, así como configuraciones congeladas.
+- **Estado y límites**: Vídeo 13/13, sin archivar. RF 22 se mantiene como calidad inicial revisada para esas muestras/versiones; no se cambia código/preset ni se activa aprobación automática de otros lotes. Se conservan las diferencias con la captura y el límite de fuentes de 60 FPS generadas, sin acreditar cámara nativa a 60 FPS. Las decisiones son humanas, separadas de la validación técnica.
+- **Pendiente**: Entrega 2.3 de adaptador/autenticación y ensayo real con Google Photos. Ninguna cuenta autenticada ni carga remota realizada en este cierre.
+
 ## 2026-12-05
 
 - **Preparación de vídeo 3.4**: Reutilizadas cinco aprobaciones del piloto y comprobada la misma huella de perfil RF 22 en siete casos. Dos referencias sintéticas nuevas cubren oscuridad y movimiento/textura; el servicio real genera candidatos técnicamente válidos con instalación/exportación/entrega deshabilitadas. Referencias y piloto previo intactos. Se documentan las diferencias con la captura y los límites de las fuentes de 60 FPS. Las dos decisiones visuales siguen pendientes; vídeo permanece en 12/13, sin archivar ni cambiar código de producción.

@@ -13,10 +13,11 @@
 - [x] 3.1 Verificar escenarios validated-video con fixtures de orientación horizontal/vertical/rotada, SAR no cuadrado y 24/60 FPS.
 - [x] 3.2 Cubrir silenciosos, HDR/múltiples pistas, salidas corruptas/mayores, MOV → MP4 y colisiones entre álbumes.
 - [x] 3.3 Inyectar interrupciones en cada paso de publicación y comprobar conservación/recuperación en otro volumen.
-- [ ] 3.4 Revisar muestra visual con RF propuesto antes de fijar perfil; actualizar OKF y documentar equivalencia y diferencias con la captura.
+- [x] 3.4 Revisar muestra visual con RF propuesto antes de fijar perfil; actualizar OKF y documentar equivalencia y diferencias con la captura.
 - [x] 3.5 Validar tiempos relativos A/V efectivos en automático/manual, con edit lists, padding AAC, offsets comunes y silencio añadido legítimo; rechazar desincronización antes de publicar.
 - [x] 3.6 Verificar duración y cobertura de presentación de vídeo independientemente del audio, con regresiones PFR/CFR automáticas/manuales, reanudación y candidatos válidos próximos.
 
-Preparación de 3.4: [cobertura y revisión RF 22](../../../docs/knowledge/revision-visual-rf22.md).
-Se reutilizan cinco aprobaciones del piloto; faltan las decisiones humanas de
-los dos candidatos complementarios. No se marca completa por su validación técnica.
+Evidencia de 3.4: [revisión RF 22 y límites](../../../docs/knowledge/revision-visual-rf22.md).
+Cinco aprobaciones del piloto y dos candidatos complementarios aceptados por el
+usuario el 2026-12-07. La validación técnica y la decisión humana se registran
+por separado; no se aprueban automáticamente futuros lotes ni se archiva el cambio.

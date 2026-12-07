@@ -1,10 +1,10 @@
 ---
 type: Reference
 title: Revisión visual del perfil RF 22
-description: Cinco aprobaciones del piloto reutilizadas y dos muestras complementarias pendientes de revisión humana.
+description: Siete muestras aceptadas para RF 22, con comprobación técnica, procedencia humana y límites de aplicación.
 tags: [actual, video, calidad, ensayo]
 status: draft
-x_analysis_date: "2026-12-05"
+x_analysis_date: "2026-12-07"
 sources:
   - id: evidence
     resource: evidence/revision-rf22-3-4.json
@@ -17,11 +17,13 @@ sources:
 ---
 # Estado de 3.4
 
-El cambio tiene 12/13 tareas. Se recuperaron las cinco aprobaciones humanas de
-vídeos de biblioteca del piloto y se revalidaron las huellas de sus publicaciones
-y backups. Se añadieron dos candidatos sintéticos para cubrir oscuridad y
-movimiento/textura exigentes. **La tarea 3.4 sigue pendiente de la valoración
-humana de estos dos candidatos.** El código de producción no ha cambiado.[^evidence]
+El cambio tiene **13/13 tareas verificadas**, sin archivar. Se reutilizaron las
+cinco aprobaciones humanas del piloto y se revalidaron las huellas de sus
+publicaciones y backups. El 2026-12-07 el usuario aceptó los dos candidatos
+sintéticos complementarios («Los acepto»), después de solicitarle comparar
+detalle, bloques/bandas, fluidez y sincronía del audio. La tarea 3.4 queda
+verificada con **siete muestras de biblioteca aceptadas**. No hubo medición
+perceptual independiente ni cambios de código de producción.[^evidence]
 
 Los siete casos comparten la misma huella de perfil: MP4/H.264 x264, RF 22,
 preset fast, PFR hasta 30 FPS, píxeles cuadrados y AAC mediante FFmpeg cuando
@@ -37,8 +39,8 @@ anteriores; no convierte una prueba técnica en aceptación visual.
 | 07 | MOV con matriz de rotación | Aceptado en el piloto |
 | 08 | Vertical sin audio | Aceptado en el piloto |
 | 09 | SAR no cuadrado y proporciones | Aceptado en el piloto |
-| 10 | Patrón oscuro, rejilla fina y ruido temporal | Pendiente |
-| 11 | Movimiento, textura y fuente generada a 60 FPS con señal audiovisual | Pendiente |
+| 10 | Patrón oscuro, rejilla fina y ruido temporal | Aceptado por el usuario el 2026-12-07 |
+| 11 | Movimiento, textura y fuente generada a 60 FPS con señal audiovisual | Aceptado por el usuario el 2026-12-07 |
 
 Los dos complementos duran ocho segundos y se generaron a 1920×1080 SDR
 progresivo, con referencias H.264 CRF 12. Sus fechas son artificiales y explícitas.
@@ -68,9 +70,14 @@ independientes para reproducir los vídeos y no se guardan medios en Git.
 El umbral cero se aplica solo al ensayo; el umbral inicial del servicio sigue
 siendo 50.000.000 bytes.
 
-# Revisión humana que falta
+# Revisión humana registrada y aplicación a nuevos lotes
 
-Comparar cada referencia y candidato al mismo tamaño de visualización, con
+La aceptación de los casos 10 y 11 se vincula a sus hashes y a la huella común
+del perfil en la matriz. RF 22 se mantiene como calidad inicial revisada para
+las muestras y versiones registradas. El valor de configuración y los presets
+no se han modificado; `quality_reviewed=false` sigue siendo el valor inicial.
+
+Para nuevos lotes, comparar cada referencia y candidato al mismo tamaño de visualización, con
 el mismo reproductor, monitor y brillo. Reproducir principio, mitad y final
 y observar también imágenes pausadas:
 
@@ -78,7 +85,7 @@ y observar también imágenes pausadas:
 - 11: detalle durante movimiento, textura, bordes, fluidez aceptable al limitar
   a 30 FPS y sincronía perceptible del audio frente a la referencia.
 
-Registrar aceptación o rechazo por candidato y su hash. Si alguno se rechaza,
+Registrar una decisión propia de cada lote y sus hashes. Si alguno se rechaza,
 registrar el defecto antes de elegir otra calidad. Las aprobaciones anteriores
 de 480p pertenecen a la exportación y se mantienen separadas de esta revisión
 del perfil de biblioteca. Una aceptación de muestras tampoco aprueba por sí

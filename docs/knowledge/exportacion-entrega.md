@@ -256,8 +256,9 @@ No se promete auditar toda la biblioteca de Google Photos con los permisos de
 una aplicación.[^photos-policy]
 
 El [ensayo metadata 3.3](ensayo-apps.md) está verificado con alcance limitado
-y alternativa manual conservada. Vídeo **3.4** (muestra visual RF propuesto)
-sigue pendiente; no se afirma equivalencia universal con Brute Force.
+y alternativa manual conservada. La [revisión de vídeo 3.4](revision-visual-rf22.md)
+también está verificada con alcance limitado; los nuevos lotes mantienen su
+aprobación. No se afirma equivalencia universal con Brute Force.
 Las [pruebas y estado de las cinco propuestas](verificacion.md) distinguen estas
 revisiones de la implementación y de los ensayos remotos aún no autorizados.
 
