@@ -9,7 +9,7 @@ sources:
   - id: evidence
     resource: evidence/revision-rf22-3-4.json
   - id: task
-    resource: ../../openspec/changes/validated-video-compression/tasks.md
+    resource: ../../openspec/changes/archive/2026-12-07-validated-video-compression/tasks.md
   - id: service
     resource: video-validado.md
   - id: screenshot
@@ -107,6 +107,6 @@ no visibles. La matriz registra versiones, opciones, presets, hashes y la
 procedencia de cada aprobación.[^screenshot][^evidence]
 
 [^evidence]: [Matriz de revisión RF 22](evidence/revision-rf22-3-4.json).
-[^task]: [Tareas de vídeo](../../openspec/changes/validated-video-compression/tasks.md).
+[^task]: [Tareas de vídeo](../../openspec/changes/archive/2026-12-07-validated-video-compression/tasks.md).
 [^service]: [Servicio y protocolo de vídeo](video-validado.md).
 [^screenshot]: [Ajustes visibles de las apps](herramientas-externas.md).

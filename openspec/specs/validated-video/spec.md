@@ -1,4 +1,10 @@
-## ADDED Requirements
+# validated-video Specification
+
+## Purpose
+
+Normalizar y comprimir vídeos con selección trazable y perfiles reproducibles, conservando orientación, proporción y fechas, y exigir validación técnica y recuperación segura antes de sustituir un original.
+
+## Requirements
 
 ### Requirement: Selección trazable y perfiles reproducibles
 El sistema SHALL registrar por qué selecciona cada vídeo y el perfil, opciones y versión empleados. El umbral inicial SHALL ser 50.000.000 bytes y SHALL ser configurable.
