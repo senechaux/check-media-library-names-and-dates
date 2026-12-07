@@ -170,3 +170,4 @@ biggest_videos_to_compress/*
 media-library.toml
 sample/
 .media-library/
+.tools/

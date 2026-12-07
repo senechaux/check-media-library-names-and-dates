@@ -258,6 +258,20 @@ que se detallan aparte; no repitió la suite al cambiar únicamente documentaci�
 | Reanudación y nueva ejecución | Ambas con código 0 y el mismo job entregado. Se bloqueó cualquier llamada al cliente remoto: habría hecho fallar el ensayo antes de invocarlo. Árbol del uploader sin cambios, sin nuevos envíos durante el cierre. |
 | Herramientas/documentación | pip check correcto; cinco especificaciones OpenSpec válidas en modo estricto. Los cinco cambios completados están archivados. |
 
+# Configuración por años — 2026-12-07
+
+La [configuración inicial de producción](configuracion-produccion.md) selecciona
+Fotitos/20xx, conserva el año en la exportación habitual y admite 2027 sin editar
+la lista. Una prueba con un árbol sintético contrasta los archivos realmente
+abiertos por el inventario: excluye raíces que no sean años y mantiene álbumes
+anidados válidos.
+
+En `.venv-core`, con el paquete instalado, pasaron **285 pruebas rápidas**;
+92 integraciones quedaron deseleccionadas por marcador. Preflight de la copia
+local correcto para rutas, reserva de espacio y ExifTool/FFmpeg/ffprobe/HandBrakeCLI.
+Se leyeron únicamente nombres de las 27 carpetas raíz, no sus medios.
+No se ejecutó el pipeline ni su simulación sobre la biblioteca y no hubo cargas.
+
 [^tests]: [Suite del núcleo](../../tests/).
 [^core]: [Núcleo seguro implementado](nucleo-seguro.md).
 [^history]: [Regresiones históricas](auditoria-actual.md).

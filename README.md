@@ -229,6 +229,18 @@ Mantener credenciales fuera del TOML, argumentos y Git.
 
 # Documentación y planificación
 
+La [configuración inicial de producción](docs/knowledge/configuracion-produccion.md)
+prepara Fotitos/20xx y la exportación habitual. El archivo local `media-library.toml`
+está excluido de Git; su [plantilla](media-library.production.example.toml) está
+versionada. Desde la raíz del proyecto, la primera simulación se inicia con:
+
+```bash
+.venv-core/bin/python -m media_library run --config media-library.toml --dry-run
+```
+
+La entrega remota está desactivada en esta configuración inicial. Prepararla no
+ejecuta la simulación ni modifica la biblioteca.
+
 La [base de conocimiento en formato OKF](docs/knowledge/index.md) documenta el
 estado de los scripts. El contenido original que sigue describe el procedimiento
 manual y contiene notas históricas; las observaciones de la base de conocimiento

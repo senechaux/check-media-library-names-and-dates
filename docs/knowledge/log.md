@@ -2,6 +2,9 @@
 
 ## 2026-12-07
 
+- **Configuración inicial de producción**: El usuario eligió Fotitos/años 2000–2026 y futuras carpetas como 2027. Preparados `media-library.toml` local (0600, ignorado por Git), plantilla versionada y entorno `.venv-core` con ExifTool local en `.tools`. Alcance 20xx, exclusiones previas al inventario, exportación habitual con jerarquía anual, revisión temporal explícita y entrega deshabilitada para la primera fase local.
+- **Verificación de configuración**: Preflight correcto y 285 pruebas rápidas pasadas, incluida una nueva regresión que verifica lecturas del inventario en un árbol sintético; 92 integraciones deseleccionadas. Sin inventario de medios, simulación ni aplicación sobre Fotitos; sin cargas remotas. [Uso y políticas](configuracion-produccion.md).
+
 - **Consolidación de OpenSpec**: Las cinco propuestas se han archivado a petición del usuario. Hay cinco especificaciones vigentes, 34 requisitos y 60 escenarios; contenido normativo idéntico al de sus deltas archivados. No quedan cambios activos. Actualizados índices, contexto y enlaces relativos sin modificar código de producción. [Registro de archivo](archivo-openspec.md).
 
 - **Archivo de verified-export-and-delivery**: 17/17 tareas verificadas. Requisitos consolidados sin cambios en `openspec/specs/verified-delivery/spec.md`; artefactos conservados en `openspec/changes/archive/2026-12-07-verified-export-and-delivery/`.
