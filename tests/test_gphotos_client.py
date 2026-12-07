@@ -22,7 +22,7 @@ import json,sys,os
 from pathlib import Path
 config=Path(sys.argv[2]); command=sys.argv[3:]
 if command==['version']:
-    print('gphotos-uploader-cli Version: '+os.environ.get('STUB_VERSION','6.0.0'));sys.exit()
+    print('gphotos-uploader-cli Version: '+os.environ.get('STUB_VERSION','6.0.0'),file=sys.stderr);sys.exit()
 value=json.loads((config/'config.hjson').read_text())
 assert value['SecretsBackendType']=='file'
 assert len(value['Jobs'])==1
@@ -180,6 +180,22 @@ def test_parent_timeout_stops_uploader_before_late_submit(case, monkeypatch):
     result = DeliveryClient(settings(state), timeout=0.5).submit({"scope": str(scope_path), "state": str(state)})
     assert result["timed_out"] and not result["command_succeeded"]
     time.sleep(2.1)
+    assert not (state / "submits.json").exists()
+
+
+@pytest.mark.integration
+def test_installed_gphotos_prepares_without_authentication_or_upload(case):
+    import shutil
+    executable = shutil.which("gphotos-uploader-cli")
+    if not executable:
+        pytest.skip("Falta gphotos-uploader-cli 6.0.0 real")
+    state, _, _ = case
+    path = state / "adapter.json"
+    data = json.loads(path.read_text()); data["executable"] = executable
+    path.write_text(json.dumps(data))
+    assert client.execute("prepare", state)["prepared"]
+    assert not (state / "uploader" / "tokens").exists()
+    assert not (state / "uploader" / "uploaded_files").exists()
     assert not (state / "submits.json").exists()
 
 

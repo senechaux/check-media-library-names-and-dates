@@ -94,14 +94,17 @@ def invoke(executable, config, args, *, interactive=False):
                              stdout=None if interactive else subprocess.PIPE,
                              stderr=None if interactive else subprocess.PIPE)
     try:
-        stdout, _ = child.communicate(timeout=None if interactive else 600)
+        stdout, stderr = child.communicate(timeout=None if interactive else 600)
     except BaseException:
         child.kill()
         child.communicate()
         raise
     if child.returncode:
         raise ValueError("El uploader ha fallado; no repetir una entrega incierta")
-    return (stdout or b"").decode("utf-8", errors="replace")
+    # Cobra imprime version en stderr en el binario real v6. No mezclar ni
+    # devolver stderr de autenticación/carga: puede contener datos privados.
+    output = (stdout or b"") + (stderr or b"") if args == ["version"] else (stdout or b"")
+    return output.decode("utf-8", errors="replace")
 
 
 def configure(state, value, folder):
