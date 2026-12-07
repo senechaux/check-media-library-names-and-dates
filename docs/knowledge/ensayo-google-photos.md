@@ -24,6 +24,8 @@ sources:
     resource: https://github.com/gphotosuploader/gphotos-uploader-cli/blob/v6.0.0/internal/filter/filter.go
   - id: evidence
     resource: evidence/ensayo-google-photos-2-3.json
+  - id: media-metadata
+    resource: https://developers.google.com/photos/library/reference/rest/v1/mediaItems
 ---
 # Estado
 
@@ -121,6 +123,31 @@ Su contador de un intento no incluye la compleción externa de un vídeo: fueron
 dos comandos de envío sobre alcances distintos. Una reanudación sin declaración
 permaneció en pausa y no modificó el estado del uploader.
 
+## Comprobación de hora y procesamiento
+
+El usuario informó que el vídeo ya aparecía, pero no podía reproducirse, y que
+la interfaz mostraba «7 dic Hoy a las 12:00 GMT+01:00». Esa representación solo
+permite comparar hasta el minuto. Una consulta GET de metadatos de los dos IDs
+del ensayo confirmó las fechas exactas:
+
+| Medio | creationTime de la API | Europe/Madrid | Resultado |
+| --- | --- | --- | --- |
+| Imagen | 2026-12-07T11:00:00Z | 2026-12-07 12:00:00 +01:00 | Coincide con la fecha elegida. |
+| Vídeo | 2026-12-07T11:00:01Z | 2026-12-07 12:00:01 +01:00 | Coincide, incluido el segundo. |
+
+El vídeo devolvió estado READY, 320×180 y 24 FPS. Google distingue PROCESSING
+(visible pero todavía no reproducible), READY y FAILED.[^media-metadata]
+En esta consulta ya estaba READY; no se atribuye el problema observado a un
+estado PROCESSING que no se ha medido. El archivo local también se decodificó
+completo con FFmpeg sin errores. Se pidió actualizar y volver a abrir el vídeo;
+su reproducción por el usuario sigue pendiente de aceptación.
+
+La consulta solo leyó metadatos de esos dos medios, sin nuevas cargas ni cambios
+de fecha. La credencial se usó en memoria desde el almacén cifrado privado; no se
+incluye en la evidencia. Esta observación API no verifica los bytes remotos ni
+la reproducción humana y no modifica las declaraciones del pipeline: el job
+continúa COMMAND_SUCCEEDED, con `remote_presence_verified=false` y sin confirmar.
+
 # Configuración posterior a la autorización
 
 Con el paquete instalado, configurar Python como ejecutable y el módulo como
@@ -183,3 +210,4 @@ API ni en verificación remota independiente.[^task][^protocol]
 [^oauth]: [Configuración oficial de la aplicación](https://developers.google.com/photos/overview/configure-your-app).
 [^client]: [Implementación de push v6.0.0](https://github.com/gphotosuploader/gphotos-uploader-cli/blob/v6.0.0/internal/cli/push/push.go).
 [^filter]: [Filtro real v6.0.0 y su valor por defecto](https://github.com/gphotosuploader/gphotos-uploader-cli/blob/v6.0.0/internal/filter/filter.go).
+[^media-metadata]: [MediaMetadata y estados de procesamiento oficiales](https://developers.google.com/photos/library/reference/rest/v1/mediaItems).

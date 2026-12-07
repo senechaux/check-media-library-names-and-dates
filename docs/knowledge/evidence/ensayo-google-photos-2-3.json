@@ -104,7 +104,8 @@
     "preparacion.json": "7cee07b71260b2844801b36e6737e784f0a1ddcab8c6590c9fca98439c7f2cdd",
     "preparacion-local.log": "77676f7a21b6d8c9562d28ce92eefc80b531b429e90b25b43488bbf7164db401",
     "pausa-reanudacion.json": "dc900b966278aeca63fa4f42ba4e0160b4d17d20f69f0f7c2b64eb1182b8f890",
-    "completar-video-intento.json": "f43925b63de3254f31ec4e6183c16531aefca22f49b334b2b73fbb707abfdeb6"
+    "completar-video-intento.json": "f43925b63de3254f31ec4e6183c16531aefca22f49b334b2b73fbb707abfdeb6",
+    "fecha-procesamiento-video-20261207.json": "0126a7ffd34f5c581a0375ff39a6bb923a462965d3c21594b53ef751b7835cc3"
   },
   "closure": null,
   "limitations": [
@@ -113,5 +114,42 @@
     "No se comprueba toda la biblioteca personal ni equivalencia remota de bytes",
     "Verificación de backup pendiente; interrupciones de red, escritores ajenos y pérdida física de alimentación no probados en remoto"
   ],
-  "credentials_or_tokens_included": false
+  "credentials_or_tokens_included": false,
+  "api_metadata_observation": {
+    "date": "2026-12-07",
+    "source": "Google Photos Library API GET, dos IDs del ensayo",
+    "human_observation": {
+      "video_visible": true,
+      "video_playable": false,
+      "displayed_video_time": "7 dic Hoy a las 12:00 GMT+01:00"
+    },
+    "items": [
+      {
+        "mime_type": "image/jpeg",
+        "creation_time_api": "2026-12-07T11:00:00Z",
+        "creation_time_madrid": "2026-12-07T12:00:00+01:00",
+        "expected_utc": "2026-12-07T11:00:00Z",
+        "capture_time_matches_exactly": true,
+        "width": "640",
+        "height": "360",
+        "video_status": null,
+        "fps": null
+      },
+      {
+        "mime_type": "video/mp4",
+        "creation_time_api": "2026-12-07T11:00:01Z",
+        "creation_time_madrid": "2026-12-07T12:00:01+01:00",
+        "expected_utc": "2026-12-07T11:00:01Z",
+        "capture_time_matches_exactly": true,
+        "width": "320",
+        "height": "180",
+        "video_status": "READY",
+        "fps": 24
+      }
+    ],
+    "additional_uploads": 0,
+    "delivery_confirmed": false,
+    "tokens_or_credentials_included": false
+  },
+  "playback_acceptance_pending": true
 }
