@@ -20,12 +20,12 @@ importación es una barrera global humana antes del inventario.
 | --- | --- | --- |
 | Preflight/inventario/plan/estado/informe | Real, del núcleo y orquestador | — |
 | Revisión de importación | Declaración humana local; ninguna sincronización | No automatiza Dropbox/Drive |
-| Nombres/fechas | `MetadataAdapter` real (`metadata-and-naming:v1`), ExifTool selectivo, decisiones, validación y renombrado por lote | Ensayo humano de apps/Photos pendiente |
+| Nombres/fechas | `MetadataAdapter` real (`metadata-and-naming:v1`), ExifTool selectivo, decisiones, validación y renombrado por lote | Ensayo apps/Photos 3.3 verificado con alcance limitado; alternativa manual conservada |
 | Normalización de vídeo | `VideoAdapter` real: remux compatible o recodificación combinada, ffprobe/FFmpeg/ExifTool | Políticas HDR/pistas avanzadas pendientes |
 | Compresión | `VideoAdapter` real: perfil reproducible, HandBrake, validación técnica, fechas y ahorro | Calidad visual requiere declaración humana |
 | Instalación | `InstallationAdapter` real: candidato → replace o substitute, backup y recuperación; metadata ya aplicada no se repite; revisión visual separada para vídeo | Limpieza por operación completa |
 | Exportación/auditoría | `ExportAdapter` y `AuditAdapter`: receta, fuente registrada, validación, vigencia y cobertura global | Formatos/políticas no cubiertos conservan pausa |
-| Entrega | `DeliveryAdapter`: disabled/manual o protocolo CLI; wrapper gphotos 6.0.0 con estado aislado y alcance verificado | Ensayo real de dos medios pendiente de revisión final/backup; transporte simulado en tests |
+| Entrega | `DeliveryAdapter`: disabled/manual o protocolo CLI; wrapper gphotos 6.0.0 con estado aislado y alcance verificado | Ensayo real de dos medios y recuperación del backup verificados; transporte simulado en tests de carga |
 
 Los adaptadores simulados están **solo en tests** y se inyectan por Python con
 `main(..., adapters={etapa: adaptador})` o `Pipeline(..., adapters=...)`. No hay

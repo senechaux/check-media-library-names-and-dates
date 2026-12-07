@@ -2,6 +2,10 @@
 
 ## 2026-12-07
 
+- **Cierre de entrega 2.3**: El usuario confirmó «Ok, el vídeo ya se ve en Google Photos». Se registra aceptación de reproducción en contexto, sin atribuir comprobación explícita de sonido/duración remotos; GET ya había acreditado las fechas exactas. El job quedó DELIVERED con evidencia de comando y declaración humana, conservando el envío parcial y la compleción externa del vídeo en el historial.
+- **Backup y reanudación del ensayo real**: Fallo inyectado antes de copiar devuelve código 3 y conserva la entrega acreditada. Recuperación con código 0 y 25 archivos respaldados/verificados; clave del almacén fuera del backup. Reanudación y nueva ejecución también con código 0, mismo job e intento. Todas las llamadas al cliente remoto estuvieron bloqueadas durante el cierre y el árbol del uploader permaneció igual: ningún nuevo envío.
+- **Estado final de tareas**: Entrega 17/17; las cinco propuestas tienen todas sus tareas verificadas, sin archivar. Conservados hashes del piloto previo y configuración original del uploader. No se procesó la biblioteca real ni se configuró la carpeta de exportación habitual. Límites de filesystem, revisión humana y API conservados. Las últimas cifras automatizadas siguen siendo 284 pruebas rápidas y tres integraciones específicas del wrapper; no se repitieron por este cierre documental. [Evidencia y alcance](ensayo-google-photos.md).
+
 - **Hora y reproducción del ensayo 2.3**: El usuario ve el vídeo, pero todavía no puede reproducirlo. GET de los dos IDs confirma las fechas elegidas al segundo: foto 12:00:00 +01:00 y vídeo 12:00:01 +01:00. El vídeo devuelve READY; no se demuestra un desfase por una interfaz que solo muestra 12:00. Decodificación local completa correcta. Sin nuevos envíos ni cambios de medios; entrega y backup siguen pendientes de la aceptación de reproducción.
 
 - **Avance de entrega 2.3**: Implementado wrapper para gphotos-uploader-cli 6.0.0 con copias verificadas del manifiesto, estado/tokens aislados, perfil vinculado, bloqueo y sin recibos inventados. Conserva el Python del entorno virtual. Corregida la lectura de version en stderr tras comprobar el binario real.

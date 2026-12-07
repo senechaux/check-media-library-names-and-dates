@@ -190,7 +190,8 @@ vertical anamórfico 405×720 de la captura; no se afirma equivalencia exacta.
 
 El [ensayo 3.3 de metadata](ensayo-apps.md) está documentado: las coincidencias
 de Photos se limitan a sus muestras y no acreditan equivalencia universal Brute Force. Exportación/entrega ya tiene implementación local y protocolo,
-con revisión final y backup del ensayo real de gphotos pendientes en su tarea 2.3.
+con ensayo real de gphotos y recuperación del backup verificados en su tarea 2.3,
+con el alcance limitado de dos medios sintéticos documentado.
 Véase [verificación](verificacion.md) para resultados reproducibles.
 
 [^planning]: [Planificador de vídeo](../../src/media_library/video_plan.py).

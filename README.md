@@ -206,9 +206,9 @@ El [protocolo configured-cli](docs/delivery-protocol.md) requiere opt-in, client
 capaz de limitarse al manifiesto, preflight y alias de destino explícitos. Se ha
 probado con transporte simulado. El wrapper optativo
 `python -m media_library.gphotos_client` limita gphotos-uploader-cli 6.0.0 al
-manifiesto y mantiene aislado su estado. **El ensayo real sigue abierto**:
-ya autenticó y entregó dos medios sintéticos, con revisión
-final y backup pendientes. Su uso e incidencias se explican en el protocolo y en el
+manifiesto y mantiene aislado su estado. **Ensayo real verificado con dos medios
+sintéticos**: autenticación, fechas exactas, reproducción confirmada por el usuario
+y recuperación del backup sin nuevos envíos. Su uso e incidencias se explican en el protocolo y en el
 [ensayo de Google Photos](docs/knowledge/ensayo-google-photos.md).
 Sin recibos completos, el éxito del comando pide confirmación humana; ante un
 resultado incierto no se repite automáticamente, tampoco desde otra ejecución
@@ -243,11 +243,10 @@ con las apps y sus límites documentados; permanece sin archivar.
 `validated-video-compression` tiene 13/13 tareas verificadas, incluidas sincronización
 A/V, duración/cobertura de imagen independiente del audio y revisión visual 3.4
 con alcance de muestras documentado. Ningún cambio se ha archivado.
-`verified-export-and-delivery` tiene 16/17 tareas verificadas: lo verificable local y el
-protocolo y wrapper gphotos local; su tarea 2.3 de autenticación y ensayo real
-sigue pendiente.
+`verified-export-and-delivery` tiene 17/17 tareas verificadas, incluido el ensayo
+real autorizado de dos medios sintéticos, con alcance y límites documentados.
 La [verificación de las cinco propuestas](docs/knowledge/verificacion.md) enumera
-pruebas locales, revisiones humanas y ensayos remotos pendientes.
+pruebas locales, revisiones humanas y ensayo remoto realizados, con sus límites.
 
 La [guía de revisión e implementación](docs/knowledge/trabajo-con-agentes.md)
 incluye el orden sugerido, decisiones pendientes y skills evaluadas.

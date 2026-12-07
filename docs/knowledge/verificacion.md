@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Verificación del núcleo y servicios de medios
-description: Pruebas locales de las cinco propuestas, transporte remoto simulado y revisiones pendientes.
+description: Pruebas locales, revisiones humanas y ensayo remoto con alcance limitado de las cinco propuestas.
 tags: [verificacion, tests, seguridad, documentacion]
 status: draft
 x_analysis_date: "2026-11-15"
@@ -103,7 +103,7 @@ escritores externos y pérdida física de alimentación siguen sin reproducir.
 | Vigencia y procedencia | Revalidación por receta/hash; renovación conserva el destino anterior. Segunda ejecución sin render/codificación. Nuevas correcciones de metadata y otra raíz de export mantienen el vínculo con el original, sin escrituras CopyN innecesarias. |
 | Entrega simulada | Cliente Python local sin red: alcance completo, zero sin recibos, recibos parciales/incorrectos, fallo, interrupción incierta, protección entre ejecuciones/cambio de comando y backup posterior sin repetir submit. Secretos sintéticos ausentes de manifiesto, journal e informes; permisos privados comprobados. |
 | Recorrido completo | Todos los adaptadores locales reales con transporte remoto simulado: importación humana, metadata, vídeo, instalación, exportación, auditoría, entrega y backup. Pausas separadas de revisión visual 720p/carga bloquean entrega hasta declaración; no se atribuye calidad humana al test. |
-| OpenSpec 2.0.0 | Las cinco propuestas válidas en modo estricto. Metadata 3.3 y vídeo 3.4 verificados con alcance limitado; pendiente exportación 2.3 de adaptador/autenticación real. Ningún cambio archivado. |
+| OpenSpec 2.0.0 | Las cinco propuestas válidas en modo estricto. Metadata 3.3, vídeo 3.4 y entrega 2.3 verificados con alcance limitado. Ningún cambio archivado. |
 | Documentación | Frontmatter OKF parseable, índices/log reservados, versión 0.2 y destinos de enlaces Markdown locales existentes. |
 | Git | Commits descriptivos en `changes-by-codex`, con push tras cada commit; upstream configurado, sin force push. |
 
@@ -216,8 +216,9 @@ código/versionado, sin autenticar ni ejecutar push. El ensayo del 7 de diciembr
 ya autenticó y completó dos envíos de alcances distintos: primero la imagen y,
 tras corregir el filtro, solo el vídeo pendiente. Se conserva el historial parcial.
 El wrapper limitado al manifiesto está implementado y probado localmente. Su
-tarea 2.3 sigue pendiente de revisión humana final y backup, con
-cuenta/lote sintético autorizados y [procedimiento](ensayo-google-photos.md).
+tarea 2.3 está verificada con cuenta/lote sintético autorizados, fechas exactas
+por API, reproducción aceptada por el usuario y recuperación del backup sin
+nuevos envíos. El [procedimiento](ensayo-google-photos.md) conserva evidencia y límites.
 No se presentan
 servicios simulados ni declaraciones humanas como validaciones reales superadas.
 Los documentos siguen en `draft`: confirmar las muestras no equivale a aprobar
@@ -231,21 +232,29 @@ toda la documentación.[^scope]
 | resumable-pipeline | 11/11: comando, alcance, aprobación, pausas, señales, reanudación e informes. | Las acciones humanas se declaran; no equivalen a pruebas técnicas. |
 | metadata-and-naming | 11/11: fechas, zona/DST, decisiones, ExifTool selectivo, nombres recuperables y ensayo local 3.3. | Sin tarea pendiente; alcance de muestras/versiones limitado, alternativa manual conservada y sin equivalencia universal Brute Force. |
 | validated-video-compression | 13/13: vídeo real, tiempos/cobertura y recuperación verificados, más revisión visual 3.4 de siete muestras aceptadas. | Sin tarea pendiente; aprobación por lote, límites de fuentes/versiones y pausa para HDR/pistas avanzadas sin política. |
-| verified-export-and-delivery | 16/17: exportación/entrega por protocolo, wrapper gphotos y antecedentes seleccionados por alcance/configuración acreditados, historial ilegible, autorizaciones y backup. Ensayo real con dos medios sintéticos. | 2.3 revisión humana final y recuperación del backup del lote autorizado. Revisión de nuevos derivados de carga antes de publicar. |
+| verified-export-and-delivery | 17/17: exportación/entrega por protocolo, wrapper gphotos y antecedentes seleccionados por alcance/configuración acreditados, historial ilegible, autorizaciones y backup. Ensayo real 2.3 y recuperación del backup verificados. | Sin tarea pendiente; alcance de dos medios sintéticos, evidencia humana diferenciada y límites de API/clientes. Revisar nuevos lotes antes de entregarlos. |
 
 Todas siguen en changes para revisión; ninguna se ha archivado. No se han usado
 medios personales para el ensayo remoto. El ensayo 2.3 reutiliza datos de
-aplicación OAuth existentes en un estado privado y espera revisión final.
+aplicación OAuth existentes en un estado privado y conserva la confirmación de
+reproducción del usuario. La configuración de producción y la carpeta de
+exportación habitual no se han cambiado; no se ha procesado la biblioteca real.
 
 # Verificación del wrapper gphotos — 2026-12-07
 
-| Comprobación ejecutada en esta sesión | Resultado y alcance |
+Las cifras automatizadas corresponden a su última ejecución durante el desarrollo
+del wrapper. El cierre posterior ejecutó las comprobaciones locales de recuperación
+que se detallan aparte; no repitió la suite al cambiar únicamente documentación.
+
+| Comprobación registrada | Resultado y alcance |
 | --- | --- |
 | Suite rápida completa | 284 pasadas; 92 integraciones deseleccionadas por marcador. Python 3.15.2, pytest 9.2.0 y Pillow 12.3.0 en entorno temporal con el paquete instalado. |
 | Integraciones específicas del wrapper | 3 pasadas, sin omisiones: prepare/version con gphotos-uploader-cli 6.0.0 real sin auth; dos recorridos con JPEG/MP4, ExifTool/exportación reales y uploader simulado (cero y fallo). Las 89 integraciones anteriores no se han vuelto a ejecutar. |
 | Regresiones nuevas | Alcance/copia exactos, hashes, enlaces, elementos ajenos, IDs repetidos, permisos, perfil vinculado, versión, destino, autenticación fallida, falta de clave, timeout del grupo y bloqueo de estado. Sin secretos en informes. |
 | Recorrido integrado | Cero sin recibos pausa; fallo queda incierto. Tras declaración sintética pertinente, backup verificado y reanudación sin segundo envío. No acredita presencia remota ni revisión humana real. |
-| Ensayo real | Preparación local de dos derivados auditados con código 0. Auth real completado. Primer push omitió vídeo por filtro vacío; cero mantuvo pausa, usuario/API detectaron el parcial y se completó solo el vídeo. El cliente devuelve dos elementos, con revisión final/backup pendientes. |
+| Ensayo real | Preparación local de dos derivados auditados con código 0. Auth real completado. Primer push omitió vídeo por filtro vacío; cero mantuvo pausa, usuario/API detectaron el parcial y se completó solo el vídeo. Fechas exactas contrastadas por API; el usuario confirmó después que el vídeo ya se ve. No se le atribuye comprobación explícita de sonido/duración remotos. |
+| Fallo y recuperación del backup tras entrega | Fallo PermissionError inyectado antes de copiar: código 3, entrega DELIVERED conservada. Recuperación real: código 0 y 25 archivos verificados con permisos privados; clave fuera del backup. No fue un fallo físico. |
+| Reanudación y nueva ejecución | Ambas con código 0 y el mismo job entregado. Se bloqueó cualquier llamada al cliente remoto: habría hecho fallar el ensayo antes de invocarlo. Árbol del uploader sin cambios, sin nuevos envíos durante el cierre. |
 | Herramientas/documentación | pip check y las cinco propuestas OpenSpec en modo estricto correctos. No se ha archivado ningún cambio. |
 
 [^tests]: [Suite del núcleo](../../tests/).
@@ -255,4 +264,4 @@ aplicación OAuth existentes en un estado privado y espera revisión final.
 [^pipeline]: [Proceso reanudable implementado](pipeline-reanudable.md).
 [^dates]: [Servicio de fechas y ensayo local con las apps](fechas-nombres.md).
 [^video]: [Vídeo real y revisión visual con alcance limitado](video-validado.md).
-[^export]: [Exportación local, entrega simulada y pruebas remotas pendientes](exportacion-entrega.md).
+[^export]: [Exportación local y ensayo remoto con alcance limitado](exportacion-entrega.md).

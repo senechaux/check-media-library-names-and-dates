@@ -153,7 +153,7 @@ Códigos implementados: 0 completado, 2 intervención pendiente, 3 fallo operati
 | 2 | `resumable-pipeline` | Implementado y verificado sin archivar: comando, plan/aprobación, pausas, reanudación e informes; servicios posteriores simulados solo en tests | 1 |
 | 3 | `metadata-and-naming` | Implementado y probado con ExifTool real: fechas EXIF/QuickTime, zona/DST, ambas direcciones, renombrado recuperable y alternativa manual; ensayo local 3.3 verificado con alcance limitado, sin archivar | 1 y 2 para integración |
 | 4 | `validated-video-compression` | Implementado y probado con herramientas reales: normalización MP4, perfil y sustitución recuperable; revisión visual 3.4 verificada con alcance limitado, sin archivar | 1, 3 y 2 para integración |
-| 5 | `verified-export-and-delivery` | Derivados, auditoría global, entrega por protocolo y backup implementados/probados con transporte simulado; tarea 2.3 de gphotos real pendiente, sin archivar | 1–4 |
+| 5 | `verified-export-and-delivery` | Derivados, auditoría global, entrega por protocolo y backup implementados/probados; ensayo real 2.3 verificado sobre dos medios sintéticos, 17/17 tareas, sin archivar | 1–4 |
 
 OpenSpec separa propuestas, diseño, requisitos y tareas; su archivo incorpora
 los requisitos al estado implementado. Se ha elegido esa separación para que

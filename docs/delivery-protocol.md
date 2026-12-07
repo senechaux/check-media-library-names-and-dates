@@ -3,7 +3,7 @@
 El transporte se habilita explícitamente. Un cliente local de confianza debe
 limitarse al manifiesto; este protocolo no es una adaptación automática de
 un uploader arbitrario. Existe un wrapper optativo para gphotos-uploader-cli
-6.0.0, probado localmente sin cuenta ni carga real.
+6.0.0, probado localmente y en un ensayo autorizado de dos medios sintéticos.
 
 Ejemplo alternativo de configuración, con un adaptador que implemente el contrato:
 
@@ -134,4 +134,7 @@ se generan recibos. Incluso con cero, el pipeline pausa para revisión humana.
 Ante fallo/interrupción conserva incertidumbre sin reenvío automático. El backup
 privado incluye configuración OAuth y tokens cifrados, no la clave del entorno.
 Las [pruebas del wrapper](../tests/test_gphotos_client.py) usan un uploader
-simulado; no acreditan todavía autenticación ni carga real.
+simulado para las cargas; una integración comprueba prepare/version con el
+binario real, sin autenticar. El [ensayo de cuenta real](knowledge/ensayo-google-photos.md)
+es evidencia separada: dos medios sintéticos, fechas exactas por API,
+reproducción aceptada y recuperación del backup sin nuevos envíos.

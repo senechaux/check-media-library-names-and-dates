@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Exportación y entrega verificables
-description: Recetas, derivados, auditoría local, entrega optativa y pruebas remotas pendientes.
+description: Recetas, derivados, auditoría local, entrega optativa y ensayo remoto sintético verificado.
 tags: [actual, exportacion, entrega, recetas, recuperacion]
 status: draft
 x_analysis_date: "2026-12-07"
@@ -251,12 +251,15 @@ Preflight consulta álbumes accesibles creados por la app; el pipeline no inicia
 auth interactivo. Como v6 descarta IDs y puede continuar tras errores individuales,
 no se inventan recibos: incluso cero requiere revisión humana.
 
-La tarea **2.3 permanece pendiente** para autenticación, compatibilidad y ensayo
-real. Cuenta/lote sintético autorizados y auth completado con estado aislado;
-dos medios devueltos por el cliente, revisión final/backup pendientes. No usar directamente el binario
-como cliente del protocolo. El [procedimiento del ensayo](ensayo-google-photos.md)
-registra dos derivados sintéticos auditados, el fallo de filtro que omitió el vídeo,
-su compleción aislada y los pasos pendientes de revisión/backup sin duplicados.
+La tarea **2.3 está verificada**, con alcance limitado: cuenta/lote sintético
+autorizados, auth aislado, dos medios observados, fechas exactas por API y
+reproducción aceptada por el usuario. Backup de 25 archivos verificado tras un
+fallo inyectado; reanudar y aplicar de nuevo terminaron con código 0 sin ejecutar
+el cliente remoto. No usar directamente el binario como cliente del protocolo.
+El [procedimiento del ensayo](ensayo-google-photos.md) conserva el fallo inicial
+de filtro que omitió el vídeo, su compleción aislada y el cierre. La entrega
+acreditada mantiene `remote_presence_verified=false`; no prueba equivalencia de
+bytes remotos, revisión perceptual universal ni recuperación ante fallos físicos.
 
 Desde el 31-03-2025, la API limita la lectura/gestión a datos creados por la app y
 retiró los scopes amplios anteriores; appendonly sigue permitiendo añadir medios.
@@ -268,7 +271,7 @@ y alternativa manual conservada. La [revisión de vídeo 3.4](revision-visual-rf
 también está verificada con alcance limitado; los nuevos lotes mantienen su
 aprobación. No se afirma equivalencia universal con Brute Force.
 Las [pruebas y estado de las cinco propuestas](verificacion.md) distinguen estas
-revisiones de la implementación y del ensayo remoto autorizado aún pendiente.
+revisiones de la implementación y del ensayo remoto autorizado ya registrado.
 
 [^export]: [Exportador y auditor](../../src/media_library/export_stage.py).
 [^delivery]: [Máquina de estados de entrega](../../src/media_library/delivery_stage.py).

@@ -7,8 +7,8 @@
 ## 2. Auditoría y entrega
 - [x] 2.1 Implementar auditoría de cobertura y distinguir exclusiones, errores y pendientes.
 - [x] 2.2 Implementar modos disabled/manual y sus evidencias, instrucciones y pausas.
-- [ ] 2.3 Evaluar versión/scopes/autenticación del uploader; implementar configured-cli solo si puede limitarse al alcance previsto.
-  Avance 2026-12-07: wrapper v6.0.0 implementado, autenticación real completada y dos medios sintéticos devueltos por el cliente tras corregir el filtro de vídeo. GET confirma fechas exactas y vídeo READY; aceptación humana de reproducción y cierre/backup pendientes. Véase `docs/knowledge/ensayo-google-photos.md`.
+- [x] 2.3 Evaluar versión/scopes/autenticación del uploader; implementar configured-cli solo si puede limitarse al alcance previsto.
+  Verificado 2026-12-07: wrapper v6.0.0 limitado al manifiesto, autenticación y lote sintético real autorizados; filtro de vídeo corregido, fechas exactas contrastadas por GET y reproducción aceptada por el usuario. Fallo de backup inyectado conserva DELIVERED; recuperación, reanudación y nueva ejecución terminan con código 0 sin ejecutar el cliente remoto. Véase `docs/knowledge/ensayo-google-photos.md` para evidencia y límites.
 - [x] 2.4 Implementar backup verificado del estado tras éxito y reanudación sin volver a subir.
 
 ## 3. Verificación e integración final

@@ -1,7 +1,7 @@
 ---
 type: Playbook
 title: Ensayo de entrega a Google Photos
-description: Adaptador limitado al manifiesto y preparación del ensayo remoto de la tarea 2.3.
+description: Adaptador limitado al manifiesto, ensayo remoto sintético y recuperación del backup verificados.
 tags: [actual, entrega, pruebas, google-photos]
 status: draft
 x_analysis_date: "2026-12-07"
@@ -29,17 +29,18 @@ sources:
 ---
 # Estado
 
-La tarea 2.3 sigue pendiente: adaptador implementado y probado localmente;
+La tarea 2.3 está verificada con alcance limitado: adaptador implementado y probado;
 cuenta y lote sintético autorizados por el usuario. Reutilizados los datos de
 aplicación OAuth existentes, sin modificar la configuración original. Auth
 completado con estado aislado. El primer envío omitió el vídeo por un error de
 filtro del wrapper, detectado por el usuario y corregido. Una operación de
-compleción envió solo el vídeo pendiente. El cliente devuelve los dos medios;
-faltan la revisión humana final y el cierre/backup. Las pruebas automatizadas de carga usan exclusivamente
+compleción envió solo el vídeo pendiente. El cliente devuelve los dos medios,
+la API confirma sus fechas exactas y el usuario confirmó que el vídeo ya se ve.
+Backup y recuperación verificados, sin nuevos envíos durante el cierre. Las pruebas automatizadas de carga usan exclusivamente
 un ejecutable simulado; una integración adicional ejecuta prepare/version con
 el uploader real, sin autenticar ni enviar.[^task][^tests]
 La [evidencia agregada](evidence/ensayo-google-photos-2-3.json) distingue el primer
-envío parcial, la compleción del vídeo y la revisión pendiente, sin credenciales.
+envío parcial, la compleción del vídeo, la confirmación humana y el cierre, sin credenciales.
 
 El ensayo local está preparado en la subcarpeta
 `ensayo-google-photos-2-3-20261207` de la carpeta de pruebas de Downloads.
@@ -118,7 +119,7 @@ un scope de un solo archivo y se ejecutó una única compleción externa al run.
 La imagen no estaba en esa carpeta ni se reenvió. No se modificaron manifiesto
 ni journal para ocultar el envío parcial. El cliente devuelve ahora exactamente
 los dos nombres previstos, cuyos IDs se conservan solo en evidencia privada.
-El run original sigue COMMAND_SUCCEEDED, sin confirmar, hasta la revisión humana.
+El run original permaneció COMMAND_SUCCEEDED, sin confirmar, durante la revisión humana.
 Su contador de un intento no incluye la compleción externa de un vídeo: fueron
 dos comandos de envío sobre alcances distintos. Una reanudación sin declaración
 permaneció en pausa y no modificó el estado del uploader.
@@ -139,14 +140,43 @@ El vídeo devolvió estado READY, 320×180 y 24 FPS. Google distingue PROCESSING
 (visible pero todavía no reproducible), READY y FAILED.[^media-metadata]
 En esta consulta ya estaba READY; no se atribuye el problema observado a un
 estado PROCESSING que no se ha medido. El archivo local también se decodificó
-completo con FFmpeg sin errores. Se pidió actualizar y volver a abrir el vídeo;
-su reproducción por el usuario sigue pendiente de aceptación.
+completo con FFmpeg sin errores. Tras solicitar actualizar y volver a abrir el
+vídeo, el usuario confirmó: «Ok, el vídeo ya se ve en Google Photos». Se registra
+como aceptación de reproducción en ese contexto; no se le atribuye una
+comprobación explícita de sonido o duración remotos.
 
 La consulta solo leyó metadatos de esos dos medios, sin nuevas cargas ni cambios
 de fecha. La credencial se usó en memoria desde el almacén cifrado privado; no se
 incluye en la evidencia. Esta observación API no verifica los bytes remotos ni
-la reproducción humana y no modifica las declaraciones del pipeline: el job
-continúa COMMAND_SUCCEEDED, con `remote_presence_verified=false` y sin confirmar.
+la reproducción humana y no modificó por sí sola las declaraciones del pipeline:
+el job continuó COMMAND_SUCCEEDED hasta registrar la confirmación posterior.
+
+# Cierre y recuperación verificados
+
+La confirmación se registró sobre el run `dbea978b9f464e5aa6e5c3268e79c73f`.
+El job pasó a DELIVERED con `command_and_human_declaration`; conserva
+`remote_presence_verified=false`, pues no se acredita equivalencia de bytes
+remotos ni una revisión perceptual universal.
+
+| Comprobación | Resultado |
+| --- | --- |
+| Backup no disponible, fallo inyectado antes de copiar | Código 3; entrega DELIVERED conservada y backup pendiente. No fue un fallo físico. |
+| Recuperar el backup al reanudar | Código 0; 25 archivos respaldados y verificados, permisos privados y clave del almacén fuera del backup. |
+| Reanudar una ejecución completada | Código 0; mismo job e intento, sin cambios en el árbol del uploader. |
+| Nueva ejecución local con el mismo alcance | Código 0; adopta el job entregado, sin nuevo submit. Run `b1d0c6a363ed4ccdaccd521f265c8d61`. |
+
+Durante estas cuatro comprobaciones se bloqueó cualquier llamada al cliente
+remoto: un intento de invocarlo habría hecho fallar la comprobación antes de
+ejecutarlo. El cierre no realizó más envíos. El job original mantiene un intento;
+la compleción externa anterior del vídeo sigue documentada por separado.
+Se conservaron los hashes de los medios del piloto previo y la configuración
+original del uploader. No se ejecutó el flujo sobre la biblioteca personal ni
+se configuró todavía su carpeta de exportación habitual.
+
+El resultado cierra 2.3 (17/17 tareas), sin archivar la propuesta. Interrupción
+de red real, escritores ajenos y pérdida física de alimentación no se ensayaron
+durante la entrega; las pruebas simuladas y los límites documentados conservan
+su alcance. Tampoco se verificó toda la biblioteca remota.
 
 # Configuración posterior a la autorización
 
@@ -175,7 +205,7 @@ State/backup deben ser disjuntos del origen, exportación, workspace y archivo.
 El backup privado contiene también la configuración OAuth y el estado del
 uploader: tratarlo como información confidencial, sin copiarlo al repositorio.
 
-# Pasos para cerrar 2.3
+# Protocolo del ensayo y futuras repeticiones
 
 1. Cuenta y lote autorizados: únicamente los dos derivados sintéticos y el
    álbum propuesto. Revisar esos archivos antes de subirlos.
@@ -198,7 +228,7 @@ uploader: tratarlo como información confidencial, sin copiarlo al repositorio.
    reconciliar; cualquier nueva interacción remota debe conservar el alcance
    autorizado. Registrar qué se observó y qué solo se simuló.
 
-No marcar 2.3 completa ni archivar el cambio mientras falten esas comprobaciones.
+En futuras repeticiones, no declarar cierre mientras falten esas comprobaciones.
 Una declaración humana acredita la revisión declarada, sin convertirla en recibo
 API ni en verificación remota independiente.[^task][^protocol]
 
