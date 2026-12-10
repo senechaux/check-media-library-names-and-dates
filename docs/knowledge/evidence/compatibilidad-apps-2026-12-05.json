@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-05",
+  "task": "metadata-and-naming/3.3",
+  "fixtures": {
+    "count": 6,
+    "formats": [
+      "JPEG",
+      "MP4",
+      "MOV"
+    ],
+    "synthetic": true,
+    "media_committed": false,
+    "dates_are_artificial": true,
+    "timezone_declared": "Europe/Madrid",
+    "quicktime_semantics_declared": "utc"
+  },
+  "versions": {
+    "macos": "15.8.3",
+    "macos_build": "24H241",
+    "attributes": "7.42",
+    "rename": "12.25",
+    "photos": "10.0",
+    "photos_build": "770.0.181",
+    "exiftool": "13.40"
+  },
+  "provenance": {
+    "agent_checks": "ExifTool grouped before/after snapshots; JPEG coded-data and video/audio packet hashes plus real decoding; full-file SHA-256 and filesystem stat for renames",
+    "human_photos_confirmations": {
+      "script": "Todo correcto",
+      "attributes": "coinciden"
+    },
+    "photos_gui_or_database_read_by_agent": false,
+    "photos_timezone_independently_measured": false,
+    "photos_timezone_context_declared": "Europe/Madrid",
+    "local_raw_evidence_files": [
+      "versiones.json",
+      "casos.json",
+      "attributes-antes.json",
+      "attributes-despues.json",
+      "attributes-comparacion.json",
+      "servicio-despues.json",
+      "rename-comparacion-antes.json",
+      "rename-comparacion-resultado.json",
+      "photos-importacion-antes.json",
+      "photos-desde-script-confirmacion.json",
+      "photos-desde-attributes-confirmacion.json"
+    ],
+    "local_raw_evidence_sha256": {
+      "versiones.json": "1c6567bab55175d30dddf46a9360a1f2d0d9225a43ccf064e99c81cf972a86cb",
+      "casos.json": "bf7523117a2c5b0b914488c1468473421244dbb3aee72f8c81b3c4bd267bd99f",
+      "attributes-antes.json": "f592bb5b4ed467f9baf3d42e79ead8ec5f6569ada0cef2fe95162ebcfc402b9d",
+      "attributes-despues.json": "6c728b03d9659c5a329b3b229b3d00d43049a8ddfc0a776a8e6fc86a7329c2c1",
+      "attributes-comparacion.json": "1b019429973014af13736a5333650c45f14831b8446a12413073072006b2e904",
+      "servicio-despues.json": "d2c7b8d7e9a5f8017ada28f934357e8a4edd1d5171e873f9ee2e55100fe9ca60",
+      "rename-comparacion-antes.json": "deaef9e9f22a6fcecaf4586cd0bac57e2b791d4bde7f1c24e36d1c911924e334",
+      "rename-comparacion-resultado.json": "fd3b58bb12888176ef6609700bb88afc68392e49d45345e7ad0b7bb24b3bb085",
+      "photos-importacion-antes.json": "30ad9bd2970f12c839eb364324527f63fdd734ab44c8a58d0427224668b5090f",
+      "photos-desde-script-confirmacion.json": "8e8a13ef9c19b7c669cedb2fe577efff2e5967b3a41fcd409587d68d2909ed24",
+      "photos-desde-attributes-confirmacion.json": "00c297666e7befebed68fda4a63dc405530f1679e6efd6f095ba9916aea24f64"
+    }
+  },
+  "photos_controls": {
+    "separate_new_libraries": true,
+    "non_date_filenames": true,
+    "filesystem_date_in_import_copies": "2001-01-01T00:00:00+01:00",
+    "all_file_bytes_match_rename_sources": true
+  },
+  "cases": [
+    {
+      "case": "invierno-jpg",
+      "expected_local": "2026-01-15T12:00:00+01:00",
+      "expected_utc": "2026-01-15T11:00:00+00:00",
+      "expected_basename": "2026-01-15 12.00.00.jpg",
+      "encoded_content": {
+        "kind": "jpeg-coded-data",
+        "sha256": "7d9544229c6b961cd670b525ff420ac9ba081e4bb2cc33ef988594fe04590488"
+      },
+      "service_file_sha256": "74e4f7a0f6550e894e5e0bf39af8dea0cb443a824a2d1133467830c26cfa46a5",
+      "attributes_file_sha256": "33088acc7f6c083b846af2794b6eb4a4f9c2fd938aebda043f732600bffcc046",
+      "attributes_encoded_content_preserved": true,
+      "attributes_filesystem_dates_match_expected": true,
+      "rename_name_matches_both_branches": true,
+      "rename_all_file_bytes_preserved_both_branches": true,
+      "rename_filesystem_dates_preserved_both_branches": true,
+      "photos_script": "human_confirmed_expected_values",
+      "photos_attributes": "human_confirmed_expected_values"
+    },
+    {
+      "case": "invierno-mp4",
+      "expected_local": "2026-01-15T12:10:00+01:00",
+      "expected_utc": "2026-01-15T11:10:00+00:00",
+      "expected_basename": "2026-01-15 12.10.00.mp4",
+      "encoded_content": {
+        "kind": "encoded-packets",
+        "sha256": "197a965ec30d70909bcd793c4a3457ab583189415ebf5b0536c2148e38f8a1c1"
+      },
+      "service_file_sha256": "5f98772d5b12db958a973e47f8a6de770989cdd7b7a1605ef62c1bba7cd10e4e",
+      "attributes_file_sha256": "3f30cc3fa442ce6ad6a4c168e1e9160e4f7a7c81da462269db76eb1c29d9560b",
+      "attributes_encoded_content_preserved": true,
+      "attributes_filesystem_dates_match_expected": true,
+      "rename_name_matches_both_branches": true,
+      "rename_all_file_bytes_preserved_both_branches": true,
+      "rename_filesystem_dates_preserved_both_branches": true,
+      "photos_script": "human_confirmed_expected_values",
+      "photos_attributes": "human_confirmed_expected_values"
+    },
+    {
+      "case": "invierno-mov",
+      "expected_local": "2026-01-15T12:20:00+01:00",
+      "expected_utc": "2026-01-15T11:20:00+00:00",
+      "expected_basename": "2026-01-15 12.20.00.mov",
+      "encoded_content": {
+        "kind": "encoded-packets",
+        "sha256": "197a965ec30d70909bcd793c4a3457ab583189415ebf5b0536c2148e38f8a1c1"
+      },
+      "service_file_sha256": "06eee6820052d1bddd33dfaf57fc03b63391193d5b07b9491e06dcb6a0bdb513",
+      "attributes_file_sha256": "e49ac4f2d034724a2a18a096836e58b048960331692c1e9f6817668a43aaf38f",
+      "attributes_encoded_content_preserved": true,
+      "attributes_filesystem_dates_match_expected": true,
+      "rename_name_matches_both_branches": true,
+      "rename_all_file_bytes_preserved_both_branches": true,
+      "rename_filesystem_dates_preserved_both_branches": true,
+      "photos_script": "human_confirmed_expected_values",
+      "photos_attributes": "human_confirmed_expected_values"
+    },
+    {
+      "case": "verano-jpg",
+      "expected_local": "2026-07-15T12:00:00+02:00",
+      "expected_utc": "2026-07-15T10:00:00+00:00",
+      "expected_basename": "2026-07-15 12.00.00.jpg",
+      "encoded_content": {
+        "kind": "jpeg-coded-data",
+        "sha256": "7d9544229c6b961cd670b525ff420ac9ba081e4bb2cc33ef988594fe04590488"
+      },
+      "service_file_sha256": "35b2b84a6f016456617b4cb5123eed3a7b9b365ffcb304e64802dcec5f6f0600",
+      "attributes_file_sha256": "2c5ed3bd94b96b7330a2427ef10e0c652eb7067b61f393de9be8ce3f42fb8e41",
+      "attributes_encoded_content_preserved": true,
+      "attributes_filesystem_dates_match_expected": true,
+      "rename_name_matches_both_branches": true,
+      "rename_all_file_bytes_preserved_both_branches": true,
+      "rename_filesystem_dates_preserved_both_branches": true,
+      "photos_script": "human_confirmed_expected_values",
+      "photos_attributes": "human_confirmed_expected_values"
+    },
+    {
+      "case": "verano-mp4",
+      "expected_local": "2026-07-15T12:10:00+02:00",
+      "expected_utc": "2026-07-15T10:10:00+00:00",
+      "expected_basename": "2026-07-15 12.10.00.mp4",
+      "encoded_content": {
+        "kind": "encoded-packets",
+        "sha256": "197a965ec30d70909bcd793c4a3457ab583189415ebf5b0536c2148e38f8a1c1"
+      },
+      "service_file_sha256": "056eedb938e04029eac0a3a676db87e51dd02bb38049b6248c7b112401cc9535",
+      "attributes_file_sha256": "0ddb669eab872b350122ef417a00c660c940c4682c57440d1eea5e2c4c239dc2",
+      "attributes_encoded_content_preserved": true,
+      "attributes_filesystem_dates_match_expected": true,
+      "rename_name_matches_both_branches": true,
+      "rename_all_file_bytes_preserved_both_branches": true,
+      "rename_filesystem_dates_preserved_both_branches": true,
+      "photos_script": "human_confirmed_expected_values",
+      "photos_attributes": "human_confirmed_expected_values"
+    },
+    {
+      "case": "verano-mov",
+      "expected_local": "2026-07-15T12:20:00+02:00",
+      "expected_utc": "2026-07-15T10:20:00+00:00",
+      "expected_basename": "2026-07-15 12.20.00.mov",
+      "encoded_content": {
+        "kind": "encoded-packets",
+        "sha256": "197a965ec30d70909bcd793c4a3457ab583189415ebf5b0536c2148e38f8a1c1"
+      },
+      "service_file_sha256": "60a1a6cdd2e69179f1bd4653c17d212bed4169b5ad5dc19893e41ac1a8f71d09",
+      "attributes_file_sha256": "42cd75f0188d14b2d941fdf9f9eb3099a72ca02a99180cc6a4d2ad1a8c6cdfd7",
+      "attributes_encoded_content_preserved": true,
+      "attributes_filesystem_dates_match_expected": true,
+      "rename_name_matches_both_branches": true,
+      "rename_all_file_bytes_preserved_both_branches": true,
+      "rename_filesystem_dates_preserved_both_branches": true,
+      "photos_script": "human_confirmed_expected_values",
+      "photos_attributes": "human_confirmed_expected_values"
+    }
+  ],
+  "normalized_metadata_difference_keys": {
+    "jpeg": [
+      "ExifIFD:CreateDate",
+      "ExifIFD:FlashpixVersion",
+      "ExifIFD:OffsetTimeDigitized",
+      "ExifIFD:OffsetTimeOriginal",
+      "XMP-exif:DateTimeDigitized",
+      "XMP-x:XMPToolkit"
+    ],
+    "mp4": [
+      "ItemList:ContentCreateDate",
+      "QuickTime:MediaDataOffset",
+      "QuickTime:ModifyDate",
+      "Track1:MediaModifyDate",
+      "Track1:TrackModifyDate",
+      "Track2:MediaModifyDate",
+      "Track2:TrackModifyDate",
+      "UserData:DateTimeOriginal",
+      "XMP-exif:DateTimeDigitized",
+      "XMP-exif:DateTimeOriginal",
+      "XMP-x:XMPToolkit",
+      "XMP-xmp:CreateDate"
+    ],
+    "mov": [
+      "ItemList:ContentCreateDate",
+      "QuickTime:HandlerType",
+      "QuickTime:MediaDataOffset",
+      "QuickTime:ModifyDate",
+      "Track1:MediaModifyDate",
+      "Track1:TrackModifyDate",
+      "Track2:MediaModifyDate",
+      "Track2:TrackModifyDate",
+      "UserData:DateTimeOriginal",
+      "XMP-exif:DateTimeDigitized",
+      "XMP-exif:DateTimeOriginal",
+      "XMP-x:XMPToolkit",
+      "XMP-xmp:CreateDate"
+    ]
+  },
+  "conclusion": {
+    "attributes_metadata_identical_to_service": false,
+    "rename_matches_known_names_for_all_cases": true,
+    "photos_matches_known_display_for_both_branches": "human_confirmed_for_these_cases",
+    "manual_fallback_retained": true,
+    "universal_brute_force_equivalence_proven": false,
+    "no_production_code_changes": true
+  },
+  "reference_runs": {
+    "write": "c8dd159ea0b84a4aa005dba24e37033c",
+    "rename_service": "c912cd69224245cc8fe7d75b167915ae",
+    "rename_attributes": "d3d883c3885b4fd19ecf8dab83654e71"
+  }
+}

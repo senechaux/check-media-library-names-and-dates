@@ -1,0 +1,206 @@
+{
+  "task": "verified-export-and-delivery/2.3",
+  "date": "2026-12-07",
+  "status": "complete-with-scoped-evidence",
+  "authorization": {
+    "account_confirmed": true,
+    "synthetic_batch": true,
+    "files": 2,
+    "remote_deletion": false
+  },
+  "authentication": {
+    "started": true,
+    "consent_completed": true,
+    "isolated_file_backend": true,
+    "account_identity_independently_verified": false,
+    "original_config_unchanged": true
+  },
+  "remote_submission_commands": {
+    "pipeline_original": 1,
+    "manual_video_completion": 1,
+    "photo_repeated": false,
+    "original_pipeline_manifest_edited": false
+  },
+  "remote_observation": {
+    "client_items": 2,
+    "expected_names_complete": true,
+    "human_confirmed": true
+  },
+  "remote_presence_verified": false,
+  "initial_failure": {
+    "uploader_returncode": 0,
+    "client_items": 1,
+    "human_report": "Solo está la imagen, no aparece el vídeo",
+    "cause": "IncludePatterns vacío selecciona solo imágenes en v6",
+    "fix": "_ALL_FILES_ en carpeta física acreditada; compleción solo del vídeo pendiente",
+    "regression_failed_before_fix": true
+  },
+  "local_run": {
+    "run_id": "6572dfe8a63c4c459d6dd0ac4f7bc8d5",
+    "exit_code": 0,
+    "local_complete": true,
+    "delivery": "disabled"
+  },
+  "files": [
+    {
+      "path": "exportacion/2026-12-07 12.00.00.jpg",
+      "sha256": "426aca5d8ab3944c1e4adf7b95a6f9a46fb5cf1571b531dd49a4bddca56cd881",
+      "size": 34017
+    },
+    {
+      "path": "exportacion/2026-12-07 12.00.01.mp4",
+      "sha256": "defda034422869cdd19a7e3d562a997a9fad92763464af81b7c05e4d3baa2264",
+      "size": 107977
+    }
+  ],
+  "prior_pilot": {
+    "muestras": {
+      "files": 9,
+      "unchanged": true
+    },
+    "referencia": {
+      "files": 9,
+      "unchanged": true
+    },
+    "originales-copiados": {
+      "files": 8,
+      "unchanged": true
+    },
+    "entrada": {
+      "files": 9,
+      "unchanged": true
+    },
+    "exportacion": {
+      "files": 9,
+      "unchanged": true
+    },
+    "archivo": {
+      "files": 6,
+      "unchanged": true
+    }
+  },
+  "filesystem_metadata_excluded": [
+    ".DS_Store",
+    ".localized"
+  ],
+  "tests": {
+    "fast_passed": 284,
+    "wrapper_integrations_passed": 3,
+    "previous_integrations_not_rerun": 89,
+    "network_uploads_in_tests": false,
+    "real_uploader_test": "prepare/version only, no auth",
+    "uploader_version": "6.0.0",
+    "python": "3.15.2"
+  },
+  "local_evidence": {
+    "album-tras-completar-video.json": "6ccfef1c540db805feabfef2e69417fe54fd86142ce0c5344befd1d85781b464",
+    "entrega-autorizada-resultado.json": "2fda700a6c5c16ee72977f2d5f123b032d16b6cef2b2ca72a803282c4e08dabd",
+    "entrega-autorizada.log": "1cced845816b7d16d5b189a6aa1c64a2f0f94da9c759254ccd9aebd847b2f7c7",
+    "cierre-reanudacion.json": "75fad4308e551307f121ec672b881ff49dc2f1a068d7ee55b7e34afbf876f410",
+    "entrega-parcial.json": "4e21a4230abd4c91a25666e9ce0e7c96d36634ef18f1846d2391756ef842d787",
+    "backup-fallo-inyectado.log": "1641901a85fc51d6be3c87d9552e5237e4a2727753165e8fd6140f2e9d046cbb",
+    "cierre-nueva-ejecucion.json": "dff1e3977d05880e705b13d036080c09a3cde242c8b735e0ac3bd4c72fe855b8",
+    "preparacion-local-resultado.json": "021bc2622053a0eee2ef5634293e70644b5d8ba8352a2a2a2b58d954289b1116",
+    "autorizacion-preparacion.json": "34e9797ac2854277021d33d717150d75be38f28935275a8c1b5b2abade6aa170",
+    "backup-recuperado.log": "77cd0c4503c42233344cc4e81eb45396f9c85da48c2be4195826229ec3566c97",
+    "backup-recuperado.json": "75fad4308e551307f121ec672b881ff49dc2f1a068d7ee55b7e34afbf876f410",
+    "autenticacion.json": "72cb0c9c3f94bf087cf0f592664a9e23f9f84bc407ff2190f8a6c9298282cd73",
+    "pausa-reanudacion.log": "63b507bdcdf3f7397657274233e3e7449f06696466a98e323bc16d6f65bb73f8",
+    "preparacion.json": "7cee07b71260b2844801b36e6737e784f0a1ddcab8c6590c9fca98439c7f2cdd",
+    "preparacion-local.log": "77676f7a21b6d8c9562d28ce92eefc80b531b429e90b25b43488bbf7164db401",
+    "fecha-procesamiento-video-20261207.json": "0126a7ffd34f5c581a0375ff39a6bb923a462965d3c21594b53ef751b7835cc3",
+    "cierre-nueva-ejecucion.log": "759871c2e916a832342780a44e8609979119a1a0edb6f57cbe0d525759628cea",
+    "cierre-reanudacion.log": "77cd0c4503c42233344cc4e81eb45396f9c85da48c2be4195826229ec3566c97",
+    "pausa-reanudacion.json": "dc900b966278aeca63fa4f42ba4e0160b4d17d20f69f0f7c2b64eb1182b8f890",
+    "completar-video-intento.json": "f43925b63de3254f31ec4e6183c16531aefca22f49b334b2b73fbb707abfdeb6",
+    "revision-remota.json": "7473e4d50928a1aad266b9b03c3db8c289ad432e48a6d0c33176ecbdea64837c",
+    "backup-fallo-inyectado.json": "98b8339d855e6dea33df79535d4713f85d6fb52507e1756cd6aa0b607a9a05e5",
+    "cierre-tarea-2-3.json": "83561297e64788d06b06d9de2d19d10e1531dba79ba755261a3f3998fbc25751"
+  },
+  "closure": {
+    "date": "2026-12-07",
+    "owner_run_id": "dbea978b9f464e5aa6e5c3268e79c73f",
+    "final_run_id": "b1d0c6a363ed4ccdaccd521f265c8d61",
+    "job_id": "137ae604d45f4097a0795ab5810caa25",
+    "delivery_state": "DELIVERED",
+    "local_complete": true,
+    "human_review_accepted": true,
+    "evidence_kind": "command_and_human_declaration",
+    "remote_presence_verified": false,
+    "original_pipeline_attempts": 1,
+    "manual_completion_video_submits": 1,
+    "photo_submitted_again": false,
+    "backup_failure_injected": true,
+    "backup_failure_exit_code": 3,
+    "backup_recovery_exit_code": 0,
+    "repeat_resume_exit_code": 0,
+    "fresh_run_exit_code": 0,
+    "uploader_tree_unchanged_during_closure": true,
+    "remote_client_execution_blocked_during_closure": true,
+    "human_confirmation_literal": "Ok, el vídeo ya se ve en Google Photos",
+    "human_audio_confirmation_explicit": false,
+    "backup_verified": true,
+    "backup_files": 25,
+    "tokenstore_key_in_backup": false,
+    "original_config_unchanged": true,
+    "network_interruption_or_power_loss_tested": false,
+    "credentials_recorded": false
+  },
+  "human_review": {
+    "date": "2026-12-07",
+    "user_statement": "Ok, el vídeo ya se ve en Google Photos",
+    "video_playback_confirmed_in_context": true,
+    "audio_confirmed_explicitly": false,
+    "confirmation_interpretation": "Reproducción aceptada tras informar que no se podía reproducir y solicitar reabrir el vídeo. No se atribuye una comprobación explícita de sonido o duración.",
+    "image_presence_previously_confirmed": true,
+    "capture_times_verified_by_api": true,
+    "expected_items": 2,
+    "human_confirmed_complete": true,
+    "scope": "Entrega del lote sintético de dos medios; sin afirmar equivalencia remota de bytes ni revisión perceptual universal"
+  },
+  "playback_acceptance_pending": false,
+  "limitations": [
+    "Sin recibos por archivo del uploader; cero no acredita entrega",
+    "La cuenta declarada no acredita identidad OAuth por sí misma",
+    "No se comprueba toda la biblioteca personal ni equivalencia remota de bytes",
+    "Fallo de backup inyectado; interrupciones de red, escritores ajenos y pérdida física de alimentación no probados en remoto"
+  ],
+  "credentials_or_tokens_included": false,
+  "api_metadata_observation": {
+    "date": "2026-12-07",
+    "source": "Google Photos Library API GET, dos IDs del ensayo",
+    "human_observation": {
+      "video_visible": true,
+      "video_playable": false,
+      "displayed_video_time": "7 dic Hoy a las 12:00 GMT+01:00"
+    },
+    "items": [
+      {
+        "mime_type": "image/jpeg",
+        "creation_time_api": "2026-12-07T11:00:00Z",
+        "creation_time_madrid": "2026-12-07T12:00:00+01:00",
+        "expected_utc": "2026-12-07T11:00:00Z",
+        "capture_time_matches_exactly": true,
+        "width": "640",
+        "height": "360",
+        "video_status": null,
+        "fps": null
+      },
+      {
+        "mime_type": "video/mp4",
+        "creation_time_api": "2026-12-07T11:00:01Z",
+        "creation_time_madrid": "2026-12-07T12:00:01+01:00",
+        "expected_utc": "2026-12-07T11:00:01Z",
+        "capture_time_matches_exactly": true,
+        "width": "320",
+        "height": "180",
+        "video_status": "READY",
+        "fps": 24
+      }
+    ],
+    "additional_uploads": 0,
+    "delivery_confirmed": false,
+    "tokens_or_credentials_included": false,
+    "observed_before_final_playback_confirmation": true
+  }
+}

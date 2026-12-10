@@ -1,0 +1,95 @@
+# Plantilla de producción. La copia local lista para este ordenador es media-library.toml.
+# No contiene credenciales. Todas las rutas relativas se resuelven desde este TOML.
+[paths]
+# Sustituir tu-cuenta por el nombre de la carpeta de Insync en cada ordenador.
+source = "~/Insync/tu-cuenta/Google Drive/Fotitos"
+workspace = "~/Library/Application Support/media-library-manager/workspace"
+archive = "~/Fotitos_media_library_archive"
+export = "~/Fotitos_compressed_to_upload_to_gphotos"
+
+[inventory]
+# Estos patrones excluyen carpetas que NO sean 20xx antes de recorrerlas.
+# [!/] distingue un quinto carácter del nombre de la barra de una ruta válida.
+exclude = [
+  ".DS_Store", ".localized", "**/.DS_Store", "**/.localized",
+  "[!2]*", "2[!0]*", "20[!0-9]*", "20[0-9][!0-9]*",
+  "2", "20", "20[0-9]", "20[0-9][0-9][!/]*",
+]
+
+[execution]
+timeout_seconds = 3600 # Una hora por herramienta; ajustar para vídeos muy largos.
+reserve_bytes = 1073741824 # Reserva de 1 GiB por volumen, además de las copias necesarias.
+
+[tools.exiftool]
+executable = ".tools/exiftool-13.40/exiftool"
+version_args = ["-ver"]
+
+[tools.ffprobe]
+executable = "/opt/local/bin/ffprobe"
+version_args = ["-version"]
+capability_args = ["-h", "full"]
+required_capabilities = ["-show_format", "-show_streams", "-print_format"]
+
+[tools.ffmpeg]
+executable = "/opt/local/bin/ffmpeg"
+version_args = ["-version"]
+
+[tools.HandBrakeCLI]
+executable = "/usr/local/bin/HandBrakeCLI"
+version_args = ["--version"]
+
+[pipeline]
+# Solo carpetas 2000–2099 en la raíz; 2027 se incluye sin modificar el archivo.
+# Mantener source en Fotitos conserva el año dentro de la ruta exportada.
+include = ["20[0-9][0-9]/*"]
+
+[pipeline.modes]
+import_review = "manual"
+metadata = "auto"
+normalize = "auto"
+compression = "auto"
+installation = "auto"
+export = "auto"
+audit = "auto"
+delivery = "disabled" # Primera fase local; esta configuración no inicia cargas.
+
+[dates]
+policy = "review" # Los conflictos requieren elegir la autoridad por archivo o lote.
+# No se asigna una zona global a 27 años de fotografías y posibles viajes.
+quicktime_semantics = "unknown"
+allow_create_date_fallback = false
+remove_historical = false
+discard_description = false
+set_file_modify_date = false
+set_file_create_date = false
+
+[video]
+min_bytes = 50000000
+profile = "archive-720p30"
+frame_rate_mode = "pfr"
+quality = 22
+encoder_preset = "fast"
+audio_encoder = "ffmpeg_aac"
+min_savings_bytes = 1
+min_savings_ratio = 0.0
+allow_remux_growth = false
+historical_policy = "review"
+quality_reviewed = false # La aceptación de las muestras no aprueba toda la biblioteca.
+
+[export]
+images = true
+videos = true
+image_max_side = 1200
+image_quality = 90
+color_policy = "preserve-icc"
+video_profile = "upload-480p30"
+video_quality = 22
+video_frame_rate_mode = "pfr"
+video_quality_reviewed = false
+require_capture_date = true
+use_archived_original = true
+
+[delivery]
+mode = "disabled"
+target = "fotitos-production-local"
+require_capture_date = true
